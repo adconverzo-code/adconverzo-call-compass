@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CurvyArrow, Megaphone, Phone, Sparkle, Underline } from "@/components/landing/doodles";
 
-const CALENDLY = "https://calendly.com/adconverzo/free-breakdown";
+const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
 const IMG = "https://www.adconverzo.com";
 
 export const Route = createFileRoute("/")({
