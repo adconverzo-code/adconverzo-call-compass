@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CaseStudies } from "@/components/landing/case-studies";
 import { CurvyArrow, Megaphone, Phone, Sparkle, Underline } from "@/components/landing/doodles";
 
 const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
@@ -40,16 +41,6 @@ const results = [
   { src: `${IMG}/result-usd-3.webp`, title: "Commerce scale", sub: "Shopify analytics · USD" },
 ];
 
-const people = [
-  ["brad-robinson", "Brad Robinson", "The Complete Athlete"],
-  ["cj-edgington", "CJ Edgington", "RIDD Pest Control"],
-  ["jared-schmitt", "Jared Schmitt", "Seaglass Dental Care"],
-  ["joseph-barclay", "Joseph Barclay", "Barefoot Mosquito & Pest Control"],
-  ["nicolas-r", "Nicolas R.", "JJ Shades"],
-  ["rick-love", "Rick Love", "Rick Love ICA System"],
-  ["spencer-freiman", "Spencer Freiman", "Outdoor Lighting Concepts"],
-  ["niall-vallely", "Dr Niall Vallely", "3Dental"],
-] as const;
 
 const services = [
   ["Meta Ads Management", "Campaigns built to book calls, not to collect likes."],
@@ -253,14 +244,7 @@ function Index() {
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">People behind the results</h2>
             <p className="hidden rotate-2 font-hand text-xl text-brand sm:block">★★★★★ real clients</p>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {people.map(([slug, name, co]) => (
-              <a key={slug} href={`${IMG}/results/`} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-2xl border border-border bg-surface">
-                <img src={`${IMG}/people/${slug}.webp`} alt={name} loading="lazy" width={400} height={400} className="aspect-square w-full object-cover transition group-hover:scale-105" />
-                <div className="p-3"><p className="text-sm font-semibold">{name}</p><p className="truncate text-xs text-muted-foreground">{co}</p></div>
-              </a>
-            ))}
-          </div>
+          <CaseStudies />
         </div>
       </section>
 
