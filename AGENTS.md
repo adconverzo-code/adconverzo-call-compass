@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The whole site is one page in src/routes/index.tsx; hand-drawn SVG doodles live in src/components/landing/doodles.tsx. Why: owner wants a single page with no header.
+- The booking link is the CALENDLY constant at the top of src/routes/index.tsx. Why: one place to change it.
