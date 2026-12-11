@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Underline } from "./doodles";
+import { clientPortraits } from "@/lib/client-portraits";
 
 type Study = {
   slug: string; name: string; company: string; industry: string; place: string; period: string;
@@ -35,8 +36,6 @@ export const studies: Study[] = [
     numbers: [["-37%", "cost per booking"], ["9.1→17%", "enquiry to booking"], ["+273%", "consultations"]], lesson: "What matters is how many enquiries become real conversations." },
 ];
 
-const IMG = "https://www.adconverzo.com/people";
-
 export function CaseStudies() {
   const [open, setOpen] = useState<Study | null>(null);
   return (
@@ -45,7 +44,7 @@ export function CaseStudies() {
         {studies.map((s) => (
           <button key={s.slug} type="button" onClick={() => setOpen(s)} className="group overflow-hidden rounded-2xl border border-border bg-surface text-left transition hover:-translate-y-1 hover:border-brand/60">
             <div className="relative overflow-hidden">
-              <img src={`${IMG}/${s.slug}.webp`} alt={s.name} loading="lazy" width={400} height={400} className="aspect-square w-full object-cover transition group-hover:scale-105" />
+              <img src={clientPortraits[s.slug]} alt={s.name} loading="lazy" width={400} height={400} className="aspect-square w-full object-cover transition group-hover:scale-105" />
               <span className="absolute bottom-2 left-2 rounded-full bg-background/85 px-2.5 py-1 text-xs font-bold text-brand">{s.headline}</span>
             </div>
             <div className="p-3">
@@ -62,7 +61,7 @@ export function CaseStudies() {
           {open && (
             <div>
               <div className="grid gap-6 border-b border-border bg-surface p-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:p-8">
-                <img src={`${IMG}/${open.slug}.webp`} alt={open.name} width={160} height={160} className="h-32 w-32 -rotate-3 rounded-2xl border-4 border-foreground object-cover sm:h-40 sm:w-40" />
+                <img src={clientPortraits[open.slug]} alt={open.name} width={160} height={160} className="h-32 w-32 -rotate-3 rounded-2xl border-4 border-foreground object-cover sm:h-40 sm:w-40" />
                 <div className="min-w-0">
                   <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{open.industry} · case study</p>
                   <DialogTitle className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{open.company}</DialogTitle>

@@ -34,3 +34,6 @@ use the editor.
 - The booking link is the CALENDLY constant at the top of src/routes/index.tsx. Why: one place to change it.
 - Keep mechanism data in a browser-safe src/lib module; the single-page route renders it so the three-step count is testable.
 - Reuse doodle SVGs for sketch frames and map connectors, with responsive positioning in global CSS; this keeps the diagrams readable without embedding text inside SVGs.
+- Keep illustrative month appointments in a browser-safe data module and test the total; this prevents the displayed booking count drifting from the grid.
+- Reference original proof and portrait images through Lovable asset pointers; the original host blocks cross-origin image rendering.
+- Embed the public Cal.com booking page after FAQ using the shared booking URL; the hero month is illustrative and must not expose real appointments.

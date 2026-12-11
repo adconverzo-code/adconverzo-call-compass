@@ -7,7 +7,10 @@ import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
 
-const IMG = "https://www.adconverzo.com";
+import resultOne from "@/assets/result-usd-1.webp.asset.json";
+import resultTwo from "@/assets/result-usd-2.webp.asset.json";
+import resultThree from "@/assets/result-usd-3.webp.asset.json";
+import { calendarMonth, monthCells, monthlyCallCount } from "@/lib/month-calendar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,9 +27,9 @@ export const Route = createFileRoute("/")({
 });
 
 const results = [
-  { src: `${IMG}/result-usd-1.webp`, title: "Commerce revenue", sub: "Shopify analytics · USD" },
-  { src: `${IMG}/result-usd-2.webp`, title: "1,947 Meta leads", sub: "Lead-generation campaigns · USD" },
-  { src: `${IMG}/result-usd-3.webp`, title: "Commerce scale", sub: "Shopify analytics · USD" },
+  { src: resultOne.url, title: "Commerce revenue", sub: "Shopify analytics · USD" },
+  { src: resultTwo.url, title: "1,947 Meta leads", sub: "Lead-generation campaigns · USD" },
+  { src: resultThree.url, title: "Commerce scale", sub: "Shopify analytics · USD" },
 ];
 
 
@@ -77,24 +80,20 @@ function Index() {
           </div>
         </div>
 
-        {/* Hero visual: calendar */}
-        <div className="relative mx-auto mt-20 max-w-4xl rounded-3xl border border-border bg-surface p-6 text-left shadow-2xl sm:p-10">
-          <div className="mb-6 flex items-center justify-between">
-            <p className="font-semibold">Your calendar, next week</p>
-            <span className="rounded-full bg-brand/15 px-3 py-1 text-xs font-medium text-brand">● 14 new calls booked</span>
-          </div>
-          <div className="grid grid-cols-5 gap-3">
-            {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => (
-              <div key={d} className="space-y-2">
-                <p className="text-xs text-muted-foreground">{d}</p>
-                {Array.from({ length: [2, 3, 2, 4, 3][i] ?? 2 }).map((_, j) => (
-                  <div key={j} className="rounded-lg border border-brand/30 bg-brand/10 px-2 py-2 text-[11px] leading-tight">
-                    <p className="font-semibold text-brand">{9 + j * 2}:00</p>
-                    <p className="hidden text-muted-foreground sm:block">Qualified call</p>
-                  </div>
-                ))}
-              </div>
-            ))}
+        {/* Illustrative monthly calendar */}
+        <div className="relative mx-auto mt-20 max-w-4xl text-left">
+          <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
+              <div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-calendar-blue-ink text-lg font-bold text-calendar">31</div><div><p className="text-xs text-calendar-muted">Your calendar, next month</p><p className="text-lg font-semibold">{calendarMonth}</p></div></div>
+              <span className="rounded-full bg-calendar-green px-3 py-2 text-xs font-semibold text-calendar-green-ink">● {monthlyCallCount} calls booked</span>
+            </div>
+            <div className="grid grid-cols-7 border-t border-calendar-line">
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <p key={day} className="py-3 text-center text-[10px] font-medium uppercase text-calendar-muted sm:text-xs">{day}</p>)}
+              {monthCells.map((cell, index) => <div key={index} className="month-day min-w-0 border-t border-r border-calendar-line px-0.5 py-2 last:border-r-0 sm:px-1.5">
+                {cell && <><p className="mb-2 text-center text-xs text-calendar-muted">{cell.day}</p><div className="space-y-1">{cell.calls.map((call, i) => <div key={i} data-calendar-call className={`overflow-hidden rounded-sm px-1 py-1 text-[9px] leading-tight sm:text-[10px] ${i === 1 ? "bg-calendar-green text-calendar-green-ink" : "bg-calendar-blue text-calendar-blue-ink"}`}><span className="font-semibold">{call.time}</span><span className="hidden sm:inline"> · Call</span><span className="sr-only"> {call.label}</span></div>)}</div></>}
+              </div>)}
+            </div>
+            <div className="flex items-center justify-between gap-3 border-t border-calendar-line px-4 py-3 text-[10px] text-calendar-muted"><span>Qualified calls · monthly view</span><span>Illustrative month</span></div>
           </div>
           <p className="absolute -bottom-10 right-6 rotate-3 font-hand text-xl text-brand">↑ this could be you</p>
         </div>
@@ -115,7 +114,7 @@ function Index() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {results.map((r) => (
             <figure key={r.title} className="overflow-hidden rounded-2xl border border-border bg-surface">
-              <img src={r.src} alt={`${r.title} performance dashboard`} loading="lazy" width={800} height={500} className="aspect-[16/10] w-full object-cover object-top" />
+              <img src={r.src} alt={`${r.title} performance dashboard`} loading="lazy" width={800} height={500} className="aspect-[16/10] w-full bg-calendar object-contain" />
               <figcaption className="p-4"><p className="font-semibold">{r.title}</p><p className="text-sm text-muted-foreground">{r.sub}</p></figcaption>
             </figure>
           ))}
@@ -203,6 +202,13 @@ function Index() {
             </details>
           ))}
         </div>
+      </section>
+
+      {/* Live booking calendar */}
+      <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
+        <div className="overflow-hidden rounded-lg border border-border bg-calendar"><iframe title="Book your free breakdown with Yazdaan Khan" src={`${CALENDLY}?embed=true&theme=light&layout=month_view`} className="booking-calendar" loading="lazy" allow="payment" /></div>
+        <p className="mt-4 text-center text-sm text-muted-foreground"><a href={CALENDLY} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">Open calendar in a new tab ↗</a></p>
       </section>
 
       {/* Footer */}
