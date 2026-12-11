@@ -78,10 +78,10 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.33 0.07 255);
+  --background: oklch(0.29 0.065 255);
   --foreground: oklch(0.99 0 0);
   --surface: oklch(0.29 0.065 255);
-  --card: oklch(0.37 0.07 255);
+  --card: var(--background);
   --card-foreground: oklch(0.99 0 0);
   --popover: oklch(0.29 0.065 255);
   --popover-foreground: oklch(0.99 0 0);
@@ -116,9 +116,9 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
+  --background: oklch(0.29 0.065 255);
   --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
+  --card: var(--background);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
@@ -169,3 +169,40 @@
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-marquee { animation: marquee 30s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+
+.sketch-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 2rem;
+}
+.sketch-panel > .sketch-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.mechanism-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+  position: relative;
+}
+.map-node { position: relative; min-width: 0; }
+.map-connector {
+  position: absolute;
+  bottom: -3.5rem;
+  left: calc(50% - 2.5rem);
+  width: 5rem;
+  height: 3rem;
+  transform: rotate(90deg);
+}
+.map-loop { display: none; }
+@media (min-width: 768px) {
+  .mechanism-map { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; padding-bottom: 7rem; }
+  .map-node:nth-child(2) { margin-top: 3rem; }
+  .map-connector { top: 4rem; bottom: auto; left: calc(100% - 0.6rem); width: 4.5rem; height: 3rem; transform: none; }
+  .map-node:nth-child(2) .map-connector { top: 1rem; transform: rotate(-20deg); }
+  .map-loop { display: block; position: absolute; bottom: 0; left: 6%; width: 88%; height: 6rem; }
+}

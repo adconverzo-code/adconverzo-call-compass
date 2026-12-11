@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/landing/case-studies";
-import { CurvyArrow, Megaphone, Underline } from "@/components/landing/doodles";
+import { CurvyArrow, Megaphone, Underline, SketchFrame, MapArrow, LoopArrow } from "@/components/landing/doodles";
 
 const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
-import { ArrowRight, Check, CalendarCheck, Gift } from "lucide-react";
+import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
-import { offerItems, totalOfferValue, formatOfferValue } from "@/lib/offer";
 
 const IMG = "https://www.adconverzo.com";
 
@@ -139,20 +138,27 @@ function Index() {
         <Label n="04">the problem</Label>
         <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Stop paying for clicks that never call.</h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">A report full of reach doesn’t fill your calendar. When the ad, the page and the follow-up don’t connect, good prospects disappear between the clicks.</p>
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
-          <div className="border-t-2 border-destructive/70 pt-6">
-            <p className="font-hand text-2xl text-muted-foreground">the expensive dead end</p>
-            <p className="mt-4 text-2xl font-bold line-through decoration-destructive">“Great reach this month!”</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground"><span>48,000 impressions</span><ArrowRight className="h-4 w-4 shrink-0" /><span>3 tire-kickers</span><ArrowRight className="h-4 w-4 shrink-0" /><span className="font-bold text-destructive">0 calls</span></div>
-            <p className="mt-6 leading-relaxed text-muted-foreground">Leads don’t pick up. Price shoppers disappear. You pay for activity, not opportunity.</p>
-          </div>
-          <div className="relative border-t-2 border-brand pt-6">
-            <p className="font-hand text-2xl text-brand">the connected alternative</p>
-            <p className="mt-4 text-2xl font-bold">“New call booked: 2:30 PM”</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><span>Clear offer</span><ArrowRight className="h-4 w-4 shrink-0 text-brand" /><span>Qualified buyer</span><ArrowRight className="h-4 w-4 shrink-0 text-brand" /><CalendarCheck className="h-5 w-5 shrink-0 text-brand" /></div>
-            <p className="mt-6 leading-relaxed text-muted-foreground">One system takes the right people from first click to a real conversation. Qualified, on budget, ready to talk.</p>
-            <p className="mt-5 -rotate-2 font-hand text-xl text-brand">not more clicks. better conversations.</p>
-          </div>
+        <div className="mt-12 grid items-stretch gap-10 md:grid-cols-2">
+          <article className="sketch-panel">
+            <SketchFrame className="sketch-outline text-muted-foreground/60" />
+            <div className="flex items-center gap-3"><X className="h-7 w-7 shrink-0 text-destructive" aria-hidden /><p className="-rotate-2 font-hand text-2xl">what’s going wrong</p></div>
+            <h3 className="mt-6 text-2xl font-bold">Clicks look good.<br />Your calendar doesn’t.</h3>
+            <div className="mt-7 space-y-4">
+              {["An ad that attracts everyone", "A page that sends them nowhere", "Leads that never pick up"].map((line) => <p key={line} className="flex gap-3 text-muted-foreground"><X className="mt-1 h-4 w-4 shrink-0 text-destructive" aria-hidden />{line}</p>)}
+            </div>
+            <div className="mt-8 border-t border-dashed border-border pt-5"><p className="font-hand text-lg text-muted-foreground">48,000 impressions → 3 tire-kickers →</p><p className="mt-2 text-3xl font-extrabold text-destructive">0 calls.</p></div>
+            <p className="mt-5 -rotate-2 font-hand text-xl text-muted-foreground">busy reports. empty calendar.</p>
+          </article>
+          <article className="sketch-panel">
+            <SketchFrame className="sketch-outline text-brand" />
+            <div className="flex items-center gap-3"><Check className="h-7 w-7 shrink-0 text-brand" aria-hidden /><p className="rotate-1 font-hand text-2xl text-brand">what we make right</p></div>
+            <h3 className="mt-6 text-2xl font-bold">The right buyer.<br />A real conversation.</h3>
+            <div className="mt-7 space-y-4">
+              {["An offer your ideal buyer wants", "A page that qualifies and books", "Follow-up that keeps them moving"].map((line) => <p key={line} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />{line}</p>)}
+            </div>
+            <div className="mt-8 border-t border-dashed border-brand/40 pt-5"><p className="font-hand text-lg text-brand">Clear offer → qualified buyer →</p><p className="mt-2 flex items-center gap-3 text-2xl font-bold"><CalendarCheck className="h-7 w-7 shrink-0 text-brand" aria-hidden />New call booked.</p></div>
+            <p className="mt-5 rotate-1 font-hand text-xl text-brand">not more clicks. better conversations.</p>
+          </article>
         </div>
       </section>
 
@@ -162,52 +168,30 @@ function Index() {
           <Label n="05">the mechanism</Label>
           <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">The Mechanism (How It Works in 3 Steps)</h2>
           <p className="mt-6 font-hand text-2xl text-brand">We do the work. You take the calls.</p>
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
+          <div className="mechanism-map mt-14">
             {mechanismSteps.map((step) => (
-              <article key={step.n} className="relative min-w-0 border-t border-brand/40 pt-6">
-                <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand">0{step.n}</span><step.icon className="h-8 w-8 text-brand" aria-hidden /></div>
-                <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{step.body}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-2">
-                  {step.tags.map((tag, i) => <span key={tag} className="inline-flex items-center gap-2 text-xs font-medium text-brand">{i > 0 && <ArrowRight className="h-3 w-3" aria-hidden />}{tag}</span>)}
+              <article key={step.n} className="map-node">
+                <div className="sketch-panel h-full">
+                  <SketchFrame className="sketch-outline text-brand/70" />
+                  <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand">0{step.n}</span><step.icon className="h-9 w-9 text-brand" strokeWidth={1.5} aria-hidden /></div>
+                  <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
+                    {step.tags.map((tag, i) => <span key={tag} className="inline-flex items-center gap-2 font-hand text-base text-brand">{i > 0 && <ArrowRight className="h-3 w-3" aria-hidden />}{tag}</span>)}
+                  </div>
+                  <p className="mt-6 -rotate-2 font-hand text-lg">{step.note}</p>
                 </div>
-                <p className="mt-6 -rotate-2 font-hand text-lg">{step.note}</p>
+                {step.n < 3 && <MapArrow className="map-connector text-brand" />}
               </article>
             ))}
+            <div className="map-loop text-brand/70"><LoopArrow className="h-full w-full" /><p className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap bg-background px-4 font-hand text-xl text-brand">learn → improve → repeat</p></div>
           </div>
-        </div>
-      </section>
-
-      {/* Core offer */}
-      <section id="offer" className="mx-auto max-w-5xl px-6 py-24">
-        <Label n="06">core offer + bonuses</Label>
-        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Everything between a click and a qualified call.</h2>
-        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">No disconnected suppliers. No missing pieces. Your ads, page, creative and tracking work toward the same outcome.</p>
-        <div className="mt-10 flex items-end justify-between gap-4 border-b border-border pb-4 text-xs uppercase tracking-widest text-muted-foreground"><span>What you get / what it solves</span><span className="shrink-0 text-right">Estimated value*</span></div>
-        <div className="divide-y divide-border">
-          {offerItems.map((item) => (
-            <article key={item.title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 py-6 sm:gap-x-8">
-              <div className="min-w-0">
-                <div className="flex items-start gap-3">{item.bonus ? <Gift className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden /> : <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />}<h3 className="text-lg font-bold">{item.bonus && <span className="font-hand text-brand">Bonus · </span>}{item.title}</h3></div>
-                <p className="mt-2 pl-8 leading-relaxed text-muted-foreground">{item.problem}</p>
-                <p className="mt-2 pl-8 text-sm text-foreground/80">{item.deliverable}</p>
-              </div>
-              <p className="pt-1 text-lg font-bold text-brand sm:text-2xl">{formatOfferValue(item.value)}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-brand/50 pt-6"><p className="font-hand text-2xl">Total estimated package value*</p><p className="text-3xl font-extrabold text-brand">{formatOfferValue(totalOfferValue)}</p></div>
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">*Illustrative USD estimates for the combined package, not a quoted fee or verified standalone prices. Your scope and terms are agreed before we start. Ad spend is separate.</p>
-        <div className="mt-14 border-y border-brand/40 py-10 text-center">
-          <p className="font-hand text-2xl text-brand">the value is clear. the risk stays low.</p>
-          <h3 className="mt-3 text-3xl font-extrabold sm:text-4xl">Only pay if you get <span className="relative inline-block">results.<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></span></h3>
-          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-muted-foreground">We agree on what a qualified call is up front. If those calls don’t land on your calendar, you don’t pay our fee. No calls? No fee.</p>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-3xl px-6 py-24">
-        <Label n="07">faq</Label>
+        <Label n="06">faq</Label>
         <h2 className="mt-3 text-3xl font-extrabold tracking-normal sm:text-4xl">Before we work together</h2>
         <div className="mt-10 divide-y divide-border border-y border-border">
           {faqs.map(([q, a]) => (

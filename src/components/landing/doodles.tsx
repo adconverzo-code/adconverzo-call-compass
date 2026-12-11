@@ -1,6 +1,33 @@
 type P = { className?: string };
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
+export function SketchFrame({ className }: P) {
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="none" className={className} aria-hidden>
+      <path d="M10 12 Q195 3 388 10 Q396 140 389 287 Q200 298 11 289 Q3 140 10 12Z" {...s} strokeWidth={1.8} vectorEffect="non-scaling-stroke" />
+      <path d="M19 6 Q212 12 393 18 M395 28 Q387 164 395 278 M382 295 Q196 289 21 296 M5 278 Q12 150 5 25" {...s} strokeWidth={0.8} opacity={0.45} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export function MapArrow({ className }: P) {
+  return (
+    <svg viewBox="0 0 100 60" className={className} aria-hidden>
+      <path d="M5 40 C23 4 58 5 88 32" {...s} />
+      <path d="M73 32 L90 35 L88 17" {...s} />
+    </svg>
+  );
+}
+
+export function LoopArrow({ className }: P) {
+  return (
+    <svg viewBox="0 0 800 100" preserveAspectRatio="none" className={className} aria-hidden>
+      <path d="M745 8 C798 88 440 90 110 72 C62 70 42 56 43 16" {...s} strokeDasharray="8 8" vectorEffect="non-scaling-stroke" />
+      <path d="M30 30 L43 13 L56 31" {...s} vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
 export function Underline({ className }: P) {
   return (
     <svg viewBox="0 0 300 20" preserveAspectRatio="none" className={className} aria-hidden>

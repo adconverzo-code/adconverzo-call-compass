@@ -1,6 +1,6 @@
-# Page restructure
-- [x] Put real results immediately after the hero, then client case studies.
-- [x] Move the problem section next and replace the four-step mechanism with three steps.
-- [x] Replace services with problem-led deliverables, bonus values and low-risk terms; end with FAQ.
-- [x] Verify desktop/mobile layout, case studies and booking link.
-- [ ] Owner confirmation of estimated offer values (awaiting answer; estimates explicitly labelled).
+# Sketch-style redesign
+- [x] Use the darker mechanism background throughout.
+- [x] Remove the core offer section and its unused values.
+- [x] Redesign the problem as wrong/right sketch boxes.
+- [x] Redesign the three steps as a connected sketch map.
+- [x] Verify desktop/mobile layouts and existing interactions.
