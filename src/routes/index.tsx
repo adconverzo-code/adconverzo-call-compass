@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/landing/case-studies";
-import { CurvyArrow, Megaphone, Phone, Sparkle, Underline } from "@/components/landing/doodles";
+import { CurvyArrow, Megaphone, Underline } from "@/components/landing/doodles";
 
 const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
+import { ArrowRight, Check, CalendarCheck, Gift } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { mechanismSteps } from "@/lib/mechanism";
+import { offerItems, totalOfferValue, formatOfferValue } from "@/lib/offer";
+
 const IMG = "https://www.adconverzo.com";
 
 export const Route = createFileRoute("/")({
@@ -19,42 +24,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const industries = ["Dentists", "Real estate", "Interior brands", "DTC", "Ecommerce", "Home services", "Pest control", "Coaching"];
-
-const steps = [
-  { n: 1, title: "Free breakdown of your business", body: "We study your offer, your numbers and your current ads, then send you a doc that shows exactly where the calls are leaking.", tags: ["offer.md", "numbers.md", "leaks.md"] },
-  { n: 2, title: "We build the machine", body: "Ads, landing page and booking flow, built as one system. Tracking goes from the first click to the booked call.", tags: ["ads", "page", "calendar", "CRM"] },
-  { n: 3, title: "Test creatives every week", body: "New angles, hooks and offers go live weekly. Winners get budget, losers get cut. No guessing.", tags: ["hook A", "hook B ✓", "hook C"] },
-  { n: 4, title: "Qualified calls land on your calendar", body: "Pre-qualified prospects book straight in. You show up and close. You only pay when the calls come.", tags: ["Mon ✓", "Tue ✓✓", "Wed ✓", "Thu ✓✓✓"] },
-];
-
-const funnel = [
-  { label: "People see your ad", value: "120,000", w: "100%" },
-  { label: "Click to your page", value: "2,400", w: "78%" },
-  { label: "Fill the qualifier", value: "310", w: "56%" },
-  { label: "Book a call", value: "62", w: "36%" },
-];
-
 const results = [
   { src: `${IMG}/result-usd-1.webp`, title: "Commerce revenue", sub: "Shopify analytics · USD" },
   { src: `${IMG}/result-usd-2.webp`, title: "1,947 Meta leads", sub: "Lead-generation campaigns · USD" },
   { src: `${IMG}/result-usd-3.webp`, title: "Commerce scale", sub: "Shopify analytics · USD" },
 ];
 
-
-const services = [
-  ["Meta Ads Management", "Campaigns built to book calls, not to collect likes."],
-  ["Landing Pages & Funnels", "One page, one goal: a booked call with a qualified buyer."],
-  ["Ad Creative Testing", "Fresh hooks and angles every week, judged by real numbers."],
-  ["Tracking & Reporting", "From click to call to closed deal, synced with Meta CAPI."],
-];
-
-const team = [
-  ["Growth Strategist", "Studies the market and chooses what to test next"],
-  ["Meta Media Buyer", "Runs the campaigns and moves budget to the winners"],
-  ["Creative Strategist", "Writes the hooks and briefs the creatives"],
-  ["CRO and Data Analyst", "Builds the pages and keeps tracking honest"],
-];
 
 const faqs = [
   ["What does “only pay if you get results” mean?", "We agree on what a qualified call is before we start. If those calls don't land on your calendar, you don't pay our fee."],
@@ -74,9 +49,9 @@ function Index() {
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pb-16 pt-24 text-center sm:pt-32">
         <p className="mb-6 font-hand text-xl text-brand">adconverzo</p>
-        <h1 className="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">
+        <h1 className="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-normal sm:text-6xl">
           We'll help you book{" "}
-          <span className="relative inline-block whitespace-nowrap">
+          <span className="relative inline-block">
             50+ qualified calls
             <Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" />
           </span>{" "}
@@ -87,14 +62,15 @@ function Index() {
         </p>
         <div className="relative mt-10 flex flex-col items-center">
           <Megaphone className="absolute -left-4 -top-6 hidden h-36 w-36 -rotate-12 text-foreground lg:block" />
+          <Button asChild className="h-auto rounded-full px-8 py-4 text-base font-semibold transition hover:-translate-y-0.5">
           <a
             href={CALENDLY}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_10px_40px_-10px_var(--brand)] transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Get my free breakdown
           </a>
+          </Button>
           <p className="mt-3 text-sm text-muted-foreground">Free doc for your business. No commitment.</p>
           <div className="pointer-events-none mt-6 flex items-start gap-2 sm:absolute sm:-right-2 sm:top-0 sm:mt-0 lg:right-0">
             <CurvyArrow className="h-12 w-24 text-foreground" />
@@ -125,100 +101,10 @@ function Index() {
         </div>
       </section>
 
-      {/* Industries */}
-      <section className="border-y border-border py-8">
-        <p className="mb-5 text-center text-sm text-muted-foreground">Experience across</p>
-        <div className="flex overflow-hidden">
-          <div className="flex shrink-0 animate-marquee gap-12 pr-12">
-            {[...industries, ...industries].map((x, i) => (
-              <span key={i} className="whitespace-nowrap text-xl font-bold text-foreground/70">{x}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Problem */}
-      <section className="mx-auto max-w-3xl px-6 py-28">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Stop paying for clicks that never call.</h2>
-        <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-          <p>You know how it goes. You boost a post or hire an agency, spend a few thousand, and get a nice report full of reach and impressions.</p>
-          <p>The leads that do come in don't pick up. Or they ask the price and disappear. Your calendar stays empty.</p>
-          <p>It's not because ads don't work. It's because the ad, the page and the follow-up were never built as one system that books real calls.</p>
-        </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-surface p-6">
-            <p className="font-hand text-lg text-muted-foreground">before</p>
-            <p className="mt-2 text-2xl font-bold line-through decoration-destructive">“Great reach this month!”</p>
-            <p className="mt-2 text-sm text-muted-foreground">48,000 impressions · 3 tire-kickers · 0 calls</p>
-          </div>
-          <div className="rounded-2xl border border-brand/40 bg-brand/10 p-6">
-            <p className="font-hand text-lg text-brand">after</p>
-            <p className="mt-2 text-2xl font-bold">“New call booked: 2:30 PM”</p>
-            <p className="mt-2 text-sm text-muted-foreground">Qualified, on budget, ready to talk</p>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="mx-auto max-w-5xl px-6 pb-28">
-        <Label n="01">how it works</Label>
-        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">We do the work. You take the calls.</h2>
-        <div className="relative mt-14 space-y-6">
-          <div className="absolute bottom-8 left-[27px] top-8 hidden w-px border-l-2 border-dashed border-brand/40 sm:block" />
-          {steps.map((s) => (
-            <div key={s.n} className="relative grid gap-6 sm:grid-cols-[56px_minmax(0,1fr)]">
-              <div className="z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand bg-background font-hand text-2xl text-brand">{s.n}</div>
-              <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_260px]">
-                <div className="min-w-0">
-                  <h3 className="text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{s.body}</p>
-                </div>
-                <div className="flex flex-wrap content-center gap-2">
-                  {s.tags.map((t) => (
-                    <span key={t} className="rounded-md border border-border bg-background/50 px-2.5 py-1 font-mono text-xs text-foreground/80">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <ul className="mt-12 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
-          {["Only pay if you get results", "First calls within 2 weeks", "One team for ads, pages and tracking", "Weekly report you can actually read"].map((x) => (
-            <li key={x} className="flex items-center gap-2"><span className="text-brand">✓</span>{x}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Funnel diagram */}
-      <section className="bg-surface py-28">
-        <div className="mx-auto grid max-w-5xl items-center gap-14 px-6 md:grid-cols-2">
-          <div>
-            <Label n="02">the system</Label>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">From a scroll to a booked call.</h2>
-            <p className="mt-6 text-lg text-muted-foreground">Every step is measured. When one leaks, we see it and fix it, before spending a dollar more.</p>
-            <div className="mt-8 flex items-center gap-3">
-              <Phone className="h-16 w-16 text-brand" />
-              <p className="font-hand text-xl">the only number that matters →<br />booked calls</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {funnel.map((f, i) => (
-              <div key={f.label} className="mx-auto" style={{ width: f.w }}>
-                <div className={`rounded-xl border px-4 py-3 text-center ${i === funnel.length - 1 ? "border-brand bg-primary text-primary-foreground" : "border-border bg-background/60"}`}>
-                  <p className="text-2xl font-extrabold">{f.value}</p>
-                  <p className={`text-xs ${i === funnel.length - 1 ? "" : "text-muted-foreground"}`}>{f.label}</p>
-                </div>
-              </div>
-            ))}
-            <p className="text-center text-xs text-muted-foreground">Example month · $6k ad spend</p>
-          </div>
-        </div>
-      </section>
-
       {/* Results */}
-      <section className="mx-auto max-w-6xl px-6 py-28">
-        <Label n="03">real results</Label>
-        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl">Real campaigns. Real numbers.</h2>
+      <section id="results" className="mx-auto max-w-6xl px-6 pb-20 pt-12">
+        <Label n="02">real results</Label>
+        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-normal sm:text-5xl">Real campaigns. Real numbers.</h2>
         <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
           {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"], ["1,947", "Meta leads in one account"]].map(([v, l]) => (
             <div key={l}>
@@ -238,61 +124,91 @@ function Index() {
       </section>
 
       {/* People */}
-      <section className="border-y border-border py-20">
+      <section id="client-stories" className="border-y border-border py-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">People behind the results</h2>
+            <div><Label n="03">client stories</Label><h2 className="mt-3 text-3xl font-extrabold tracking-normal sm:text-4xl">People behind the results</h2></div>
             <p className="hidden rotate-2 font-hand text-xl text-brand sm:block">★★★★★ real clients</p>
           </div>
           <CaseStudies />
         </div>
       </section>
 
-      {/* Services */}
-      <section className="mx-auto max-w-5xl px-6 py-28">
-        <Label n="04">services</Label>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">One team for your growth.</h2>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {services.map(([t, b], i) => (
-            <div key={t} className="rounded-2xl border border-border bg-surface p-6">
-              <p className="font-hand text-2xl text-brand">0{i + 1}</p>
-              <h3 className="mt-2 text-xl font-bold">{t}</h3>
-              <p className="mt-2 text-muted-foreground">{b}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="bg-surface py-28">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 md:grid-cols-2">
-          <img src={`${IMG}/team-growth-lab.webp`} alt="AdConverzo growth team around a performance dashboard" loading="lazy" width={800} height={600} className="w-full rounded-2xl border border-border" />
-          <div>
-            <Label n="05">our team</Label>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Strategy, creative, media and data.</h2>
-            <ul className="mt-8 space-y-5">
-              {team.map(([r, d]) => (
-                <li key={r} className="flex gap-3"><Sparkle className="mt-1 h-5 w-5 shrink-0 text-brand" /><div><p className="font-semibold">{r}</p><p className="text-sm text-muted-foreground">{d}</p></div></li>
-              ))}
-            </ul>
+      {/* Problem */}
+      <section id="problem" className="mx-auto max-w-5xl px-6 py-24">
+        <Label n="04">the problem</Label>
+        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Stop paying for clicks that never call.</h2>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">A report full of reach doesn’t fill your calendar. When the ad, the page and the follow-up don’t connect, good prospects disappear between the clicks.</p>
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <div className="border-t-2 border-destructive/70 pt-6">
+            <p className="font-hand text-2xl text-muted-foreground">the expensive dead end</p>
+            <p className="mt-4 text-2xl font-bold line-through decoration-destructive">“Great reach this month!”</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground"><span>48,000 impressions</span><ArrowRight className="h-4 w-4 shrink-0" /><span>3 tire-kickers</span><ArrowRight className="h-4 w-4 shrink-0" /><span className="font-bold text-destructive">0 calls</span></div>
+            <p className="mt-6 leading-relaxed text-muted-foreground">Leads don’t pick up. Price shoppers disappear. You pay for activity, not opportunity.</p>
+          </div>
+          <div className="relative border-t-2 border-brand pt-6">
+            <p className="font-hand text-2xl text-brand">the connected alternative</p>
+            <p className="mt-4 text-2xl font-bold">“New call booked: 2:30 PM”</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><span>Clear offer</span><ArrowRight className="h-4 w-4 shrink-0 text-brand" /><span>Qualified buyer</span><ArrowRight className="h-4 w-4 shrink-0 text-brand" /><CalendarCheck className="h-5 w-5 shrink-0 text-brand" /></div>
+            <p className="mt-6 leading-relaxed text-muted-foreground">One system takes the right people from first click to a real conversation. Qualified, on budget, ready to talk.</p>
+            <p className="mt-5 -rotate-2 font-hand text-xl text-brand">not more clicks. better conversations.</p>
           </div>
         </div>
       </section>
 
-      {/* Guarantee */}
-      <section className="mx-auto max-w-3xl px-6 py-28 text-center">
-        <p className="font-hand text-2xl text-brand">our promise</p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
-          No calls?{" "}
-          <span className="relative inline-block">No fee.<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span>
-        </h2>
-        <p className="mt-6 text-lg text-muted-foreground">We agree on what a qualified call is up front. If we don't deliver, you don't pay us. That's how sure we are about the system.</p>
+      {/* Mechanism */}
+      <section id="mechanism" className="bg-surface py-24">
+        <div className="mx-auto max-w-5xl px-6">
+          <Label n="05">the mechanism</Label>
+          <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">The Mechanism (How It Works in 3 Steps)</h2>
+          <p className="mt-6 font-hand text-2xl text-brand">We do the work. You take the calls.</p>
+          <div className="mt-14 grid gap-10 md:grid-cols-3">
+            {mechanismSteps.map((step) => (
+              <article key={step.n} className="relative min-w-0 border-t border-brand/40 pt-6">
+                <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand">0{step.n}</span><step.icon className="h-8 w-8 text-brand" aria-hidden /></div>
+                <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{step.body}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  {step.tags.map((tag, i) => <span key={tag} className="inline-flex items-center gap-2 text-xs font-medium text-brand">{i > 0 && <ArrowRight className="h-3 w-3" aria-hidden />}{tag}</span>)}
+                </div>
+                <p className="mt-6 -rotate-2 font-hand text-lg">{step.note}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Core offer */}
+      <section id="offer" className="mx-auto max-w-5xl px-6 py-24">
+        <Label n="06">core offer + bonuses</Label>
+        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Everything between a click and a qualified call.</h2>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">No disconnected suppliers. No missing pieces. Your ads, page, creative and tracking work toward the same outcome.</p>
+        <div className="mt-10 flex items-end justify-between gap-4 border-b border-border pb-4 text-xs uppercase tracking-widest text-muted-foreground"><span>What you get / what it solves</span><span className="shrink-0 text-right">Estimated value*</span></div>
+        <div className="divide-y divide-border">
+          {offerItems.map((item) => (
+            <article key={item.title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 py-6 sm:gap-x-8">
+              <div className="min-w-0">
+                <div className="flex items-start gap-3">{item.bonus ? <Gift className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden /> : <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />}<h3 className="text-lg font-bold">{item.bonus && <span className="font-hand text-brand">Bonus · </span>}{item.title}</h3></div>
+                <p className="mt-2 pl-8 leading-relaxed text-muted-foreground">{item.problem}</p>
+                <p className="mt-2 pl-8 text-sm text-foreground/80">{item.deliverable}</p>
+              </div>
+              <p className="pt-1 text-lg font-bold text-brand sm:text-2xl">{formatOfferValue(item.value)}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-brand/50 pt-6"><p className="font-hand text-2xl">Total estimated package value*</p><p className="text-3xl font-extrabold text-brand">{formatOfferValue(totalOfferValue)}</p></div>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">*Illustrative USD estimates for the combined package, not a quoted fee or verified standalone prices. Your scope and terms are agreed before we start. Ad spend is separate.</p>
+        <div className="mt-14 border-y border-brand/40 py-10 text-center">
+          <p className="font-hand text-2xl text-brand">the value is clear. the risk stays low.</p>
+          <h3 className="mt-3 text-3xl font-extrabold sm:text-4xl">Only pay if you get <span className="relative inline-block">results.<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></span></h3>
+          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-muted-foreground">We agree on what a qualified call is up front. If those calls don’t land on your calendar, you don’t pay our fee. No calls? No fee.</p>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-6 pb-28">
-        <Label n="06">faq</Label>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Before we work together</h2>
+      <section id="faq" className="mx-auto max-w-3xl px-6 py-24">
+        <Label n="07">faq</Label>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-normal sm:text-4xl">Before we work together</h2>
         <div className="mt-10 divide-y divide-border border-y border-border">
           {faqs.map(([q, a]) => (
             <details key={q} className="group py-5">
