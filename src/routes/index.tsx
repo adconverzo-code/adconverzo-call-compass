@@ -57,7 +57,7 @@ function Index() {
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32 text-center">
-        <h1 className="mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-normal">
+        <h1 className="mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-normal text-center">
           We'll help you book{" "}
           <span className="relative inline-block">
             50+ qualified calls
