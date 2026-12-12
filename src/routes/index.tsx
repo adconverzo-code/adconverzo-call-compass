@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/landing/case-studies";
+import { BookingSection } from "@/components/landing/booking-embed";
 import { CurvyArrow, Megaphone, Underline, SketchFrame, MapArrow, LoopArrow } from "@/components/landing/doodles";
 
 const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
@@ -217,8 +218,8 @@ function Index() {
       {/* Live booking calendar */}
       <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
         <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-border bg-calendar"><iframe title="Book your free breakdown with Yazdaan Khan" src={`${CALENDLY}?embed=true&theme=light&layout=month_view`} className="booking-calendar" loading="lazy" allow="payment" /></div>
-        <p className="mt-4 text-center text-sm text-muted-foreground"><a href={CALENDLY} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">Open calendar in a new tab ↗</a></p>
+        <BookingSection url={CALENDLY} />
+        <p className="booking-link mt-4 text-center text-sm text-muted-foreground"><a href={CALENDLY} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">Open calendar in a new tab ↗</a></p>
       </section>
 
       {/* Footer */}
