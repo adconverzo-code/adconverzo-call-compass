@@ -67,7 +67,6 @@ function Index() {
           every month through paid ads.
         </h1>
         <p className="mx-auto mt-10 max-w-2xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
-          Ads that bring buyers, not clicks.<br />
           A system that books qualified calls on autopilot.
         </p>
         <div className="relative mt-14 flex flex-col items-center">
