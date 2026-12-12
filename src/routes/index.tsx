@@ -56,9 +56,9 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
-      <section className="mx-auto max-w-5xl px-6 pb-16 pt-24 text-center sm:pt-32">
-        <p className="mb-6 font-hand text-xl text-brand">adconverzo</p>
-        <h1 className="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-normal sm:text-6xl">
+      <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32 text-center">
+        <p className="mb-6 font-hand text-2xl sm:text-3xl text-brand">adconverzo</p>
+        <h1 className="mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-normal">
           We'll help you book{" "}
           <span className="relative inline-block">
             50+ qualified calls
@@ -66,12 +66,12 @@ function Index() {
           </span>{" "}
           every month through paid ads.
         </h1>
-        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-10 max-w-3xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
           Most businesses run ads that bring clicks, not customers. We build the ads, the page and the booking flow as one system, so real buyers land on your calendar.
         </p>
-        <div className="relative mt-10 flex flex-col items-center">
+        <div className="relative mt-14 flex flex-col items-center">
           <Megaphone className="absolute -left-4 -top-6 hidden h-36 w-36 -rotate-12 text-foreground lg:block" />
-          <Button asChild className="h-auto rounded-full px-8 py-4 text-base font-semibold transition hover:-translate-y-0.5">
+          <Button asChild className="btn-lg w-full sm:w-auto">
           <a
             href={CALENDLY}
             target="_blank"
@@ -80,9 +80,9 @@ function Index() {
             Get my free breakdown
           </a>
           </Button>
-          <div className="pointer-events-none mt-6 flex items-start gap-2 sm:absolute sm:-right-2 sm:top-0 sm:mt-0 lg:right-0">
+          <div className="pointer-events-none mt-8 flex items-start gap-2 sm:absolute sm:-right-2 sm:top-0 sm:mt-0 lg:right-0">
             <CurvyArrow className="h-12 w-24 text-foreground" />
-            <p className="-rotate-6 text-left font-hand text-2xl leading-tight text-foreground">only pay if you<br />get results</p>
+            <p className="-rotate-6 text-left font-hand text-2xl sm:text-3xl leading-tight text-foreground">only pay if you<br />get results</p>
           </div>
         </div>
 
@@ -106,25 +106,25 @@ function Index() {
       </section>
 
       {/* Results */}
-      <section id="results" className="mx-auto max-w-6xl px-6 pb-20 pt-12">
+      <section id="results" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32">
         <Label n="02">real results</Label>
-        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-normal sm:text-5xl">Real campaigns. Real bookings.</h2>
-        <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <h2 className="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">Real campaigns. Real bookings.</h2>
+        <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
           {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"], ["1,947", "Meta leads in one account"]].map(([v, l]) => (
             <div key={l}>
-              <p className="relative inline-block text-4xl font-extrabold">{v}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></p>
-              <p className="mt-3 text-sm text-muted-foreground">{l}</p>
+              <p className="relative inline-block text-5xl sm:text-6xl font-extrabold">{v}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></p>
+              <p className="mt-4 text-base sm:text-lg text-muted-foreground">{l}</p>
             </div>
           ))}
         </div>
-        <p className="mt-14 font-hand text-2xl text-brand">Real bookings, straight from Dashboard ↓</p>
-        <div className="mt-8 columns-1 gap-8 sm:columns-2 lg:columns-3">
+        <p className="mt-16 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
+        <div className="mt-12 columns-1 gap-10 sm:columns-2 lg:columns-3">
           {results.map((r, i) => (
-            <figure key={r.stat} className={`mb-10 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
+            <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
               <div className="rounded-xl bg-calendar p-2 shadow-2xl"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md" /></div>
-              <figcaption className="mt-5 px-1">
-                <p className="text-2xl font-extrabold"><span className="relative inline-block text-4xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></span> {r.title}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{r.sub}</p>
+              <figcaption className="mt-6 px-2">
+                <p className="text-3xl font-extrabold"><span className="relative inline-block text-5xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span> {r.title}</p>
+                <p className="mt-3 text-base text-muted-foreground">{r.sub}</p>
               </figcaption>
             </figure>
           ))}
@@ -132,41 +132,41 @@ function Index() {
       </section>
 
       {/* People */}
-      <section id="client-stories" className="border-y border-border py-20">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="client-stories" className="border-y border-border py-20 sm:py-28 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex items-end justify-between gap-4">
-            <div><Label n="03">client stories</Label><h2 className="mt-3 text-3xl font-extrabold tracking-normal sm:text-4xl">People behind the results</h2></div>
-            <p className="hidden rotate-2 font-hand text-xl text-brand sm:block">★★★★★ real clients</p>
+            <div><Label n="03">client stories</Label><h2 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">People behind the results</h2></div>
+            <p className="hidden rotate-2 font-hand text-2xl sm:text-3xl text-brand sm:block">★★★★★ real clients</p>
           </div>
           <CaseStudies />
         </div>
       </section>
 
       {/* Problem */}
-      <section id="problem" className="mx-auto max-w-5xl px-6 py-24">
+      <section id="problem" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32">
         <Label n="04">the problem</Label>
-        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Stop paying for clicks that never call.</h2>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">A report full of reach doesn’t fill your calendar. When the ad, the page and the follow-up don’t connect, good prospects disappear between the clicks.</p>
-        <div className="mt-12 grid items-stretch gap-10 md:grid-cols-2">
-          <article className="sketch-panel">
+        <h2 className="mt-4 max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">Stop paying for clicks that never call.</h2>
+        <p className="mt-8 max-w-3xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">A report full of reach doesn't fill your calendar. When the ad, the page and the follow-up don't connect, good prospects disappear between the clicks.</p>
+        <div className="mt-16 grid items-stretch gap-12 md:grid-cols-2">
+          <article className="sketch-panel p-8 sm:p-10">
             <SketchFrame className="sketch-outline text-muted-foreground/60" />
-            <div className="flex items-center gap-3"><X className="h-7 w-7 shrink-0 text-destructive" aria-hidden /><p className="-rotate-2 font-hand text-2xl">what’s going wrong</p></div>
-            <h3 className="mt-6 text-2xl font-bold">Clicks look good.<br />Your calendar doesn’t.</h3>
-            <div className="mt-7 space-y-4">
-              {["An ad that attracts everyone", "A page that sends them nowhere", "Leads that never pick up"].map((line) => <p key={line} className="flex gap-3 text-muted-foreground"><X className="mt-1 h-4 w-4 shrink-0 text-destructive" aria-hidden />{line}</p>)}
+            <div className="flex items-center gap-3"><X className="h-8 w-8 shrink-0 text-destructive" aria-hidden /><p className="-rotate-2 font-hand text-3xl">what's going wrong</p></div>
+            <h3 className="mt-8 text-3xl font-bold">Clicks look good.<br />Your calendar doesn't.</h3>
+            <div className="mt-10 space-y-6">
+              {["An ad that attracts everyone", "A page that sends them nowhere", "Leads that never pick up"].map((line) => <p key={line} className="flex gap-4 text-muted-foreground text-lg"><X className="mt-1 h-5 w-5 shrink-0 text-destructive" aria-hidden />{line}</p>)}
             </div>
-            <div className="mt-8 border-t border-dashed border-border pt-5"><p className="font-hand text-lg text-muted-foreground">48,000 impressions → 3 tire-kickers →</p><p className="mt-2 text-3xl font-extrabold text-destructive">0 calls.</p></div>
-            <p className="mt-5 -rotate-2 font-hand text-xl text-muted-foreground">busy reports. empty calendar.</p>
+            <div className="mt-12 border-t border-dashed border-border pt-6"><p className="font-hand text-xl text-muted-foreground">48,000 impressions \u2192 3 tire-kickers \u2192</p><p className="mt-3 text-4xl font-extrabold text-destructive">0 calls.</p></div>
+            <p className="mt-6 -rotate-2 font-hand text-2xl text-muted-foreground">busy reports. empty calendar.</p>
           </article>
-          <article className="sketch-panel">
+          <article className="sketch-panel p-8 sm:p-10">
             <SketchFrame className="sketch-outline text-brand" />
-            <div className="flex items-center gap-3"><Check className="h-7 w-7 shrink-0 text-brand" aria-hidden /><p className="rotate-1 font-hand text-2xl text-brand">what we make right</p></div>
-            <h3 className="mt-6 text-2xl font-bold">The right buyer.<br />A real conversation.</h3>
-            <div className="mt-7 space-y-4">
-              {["An offer your ideal buyer wants", "A page that qualifies and books", "Follow-up that keeps them moving"].map((line) => <p key={line} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />{line}</p>)}
+            <div className="flex items-center gap-3"><Check className="h-8 w-8 shrink-0 text-brand" aria-hidden /><p className="rotate-1 font-hand text-3xl text-brand">what we make right</p></div>
+            <h3 className="mt-8 text-3xl font-bold">The right buyer.<br />A real conversation.</h3>
+            <div className="mt-10 space-y-6">
+              {["An offer your ideal buyer wants", "A page that qualifies and books", "Follow-up that keeps them moving"].map((line) => <p key={line} className="flex gap-4"><Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />{line}</p>)}
             </div>
-            <div className="mt-8 border-t border-dashed border-brand/40 pt-5"><p className="font-hand text-lg text-brand">Clear offer → qualified buyer →</p><p className="mt-2 flex items-center gap-3 text-2xl font-bold"><CalendarCheck className="h-7 w-7 shrink-0 text-brand" aria-hidden />New call booked.</p></div>
-            <p className="mt-5 rotate-1 font-hand text-xl text-brand">not more clicks. better conversations.</p>
+            <div className="mt-12 border-t border-dashed border-brand/40 pt-6"><p className="font-hand text-xl text-brand">Clear offer \u2192 qualified buyer \u2192</p><p className="mt-3 flex items-center gap-4 text-3xl font-bold"><CalendarCheck className="h-8 w-8 shrink-0 text-brand" aria-hidden />New call booked.</p></div>
+            <p className="mt-6 rotate-1 font-hand text-2xl text-brand">not more clicks. better conversations.</p>
           </article>
         </div>
       </section>

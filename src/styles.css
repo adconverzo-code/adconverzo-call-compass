@@ -182,6 +182,27 @@
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 }
 
+@layer utilities {
+  .container-wide {
+    @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16;
+  }
+  .section-spacing {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+  .text-display {
+    @apply text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05];
+  }
+  .text-display-sm {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05];
+  }
+  .text-subtitle {
+    @apply text-lg sm:text-xl lg:text-2xl leading-relaxed text-muted-foreground;
+  }
+  .btn-lg {
+    @apply h-14 sm:h-16 px-8 sm:px-10 text-base sm:text-lg font-semibold rounded-full;
+  }
+}
+
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-marquee { animation: marquee 30s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
