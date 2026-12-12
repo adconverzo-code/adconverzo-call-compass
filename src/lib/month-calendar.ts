@@ -13,8 +13,8 @@ export const monthDays = Array.from({ length: 30 }, (_, index) => {
   const weekday = (index + 2) % 7;
   const count = weekday === 0 || weekday === 6 ? 0 : weekdayIndex++ < 13 ? 3 : 2;
   return { day, calls: Array.from({ length: count }, (_, call) => {
-    const [name, business] = prospects[callIndex++ % prospects.length].split(" · ");
-    return { time: times[call] ?? "9:00a", name, business, label: `Qualified call with ${name}, ${business}` };
+    const [name, business] = (prospects[callIndex++ % prospects.length] ?? "Prospect · Business").split(" · ");
+    return { time: times[call] ?? "9:00a", name: name ?? "Prospect", business: business ?? "", label: `Qualified call with ${name}, ${business}` };
   }) };
 });
 export const monthCells = [null, null, ...monthDays, null, null, null];
