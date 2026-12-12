@@ -6,6 +6,17 @@ import { SketchFrame } from "@/components/landing/doodles";
 // so phones get the CTA card below instead of an inline calendar.
 const NARROW = "(max-width: 639px)";
 
+// Cal.com's own black canvas, with the booker card and muted labels lifted a
+// little so the calendar separates from the black panel it sits in.
+const EMBED_VARS = {
+  "cal-bg": "#0f0f0f",
+  "cal-bg-subtle": "#1f1f1f",
+  "cal-bg-muted": "#1a1a1a",
+  "cal-text-subtle": "rgba(255, 255, 255, 0.75)",
+  "cal-text-muted": "rgba(255, 255, 255, 0.5)",
+  "cal-border-subtle": "rgba(255, 255, 255, 0.12)",
+};
+
 type BookingEmbedProps = { url: string; className?: string };
 
 function BookingEmbed({ url, className }: BookingEmbedProps) {
@@ -30,7 +41,7 @@ function BookingEmbed({ url, className }: BookingEmbedProps) {
         theme: "dark",
         layout: "month_view",
         hideEventTypeDetails: true,
-        cssVarsPerTheme: { dark: { "cal-bg": "#0f0f0f" }, light: { "cal-bg": "#0f0f0f" } },
+        cssVarsPerTheme: { dark: EMBED_VARS, light: EMBED_VARS },
       });
       Cal("inline", { elementOrSelector: el, calLink });
     })();

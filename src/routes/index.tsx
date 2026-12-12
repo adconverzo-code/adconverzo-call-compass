@@ -216,12 +216,10 @@ function Index() {
       </section>
 
       {/* Live booking calendar */}
-      <section id="booking">
-        <div className="mx-auto max-w-6xl px-6 pb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
-        <div className="booking-band">
-          <div className="mx-auto max-w-5xl px-6">
-            <BookingSection url={CALENDLY} />
-          </div>
+      <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
+        <div className="booking-box mx-auto max-w-5xl">
+          <BookingSection url={CALENDLY} />
         </div>
       </section>
 
