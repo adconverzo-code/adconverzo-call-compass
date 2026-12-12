@@ -117,7 +117,7 @@ function Index() {
             </div>
           ))}
         </div>
-        <p className="mt-14 font-hand text-2xl text-brand">Real bookings, straight from Meta Ads Manager ↓</p>
+        <p className="mt-14 font-hand text-2xl text-brand">Real bookings, straight from Dashboard ↓</p>
         <div className="mt-8 columns-1 gap-8 sm:columns-2 lg:columns-3">
           {results.map((r, i) => (
             <figure key={r.stat} className={`mb-10 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
@@ -129,7 +129,6 @@ function Index() {
             </figure>
           ))}
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">Campaigns run together with our partner agency, IGX Marketing.</p>
       </section>
 
       {/* People */}
@@ -218,7 +217,7 @@ function Index() {
       {/* Live booking calendar */}
       <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
         <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
-        <div className="overflow-hidden rounded-lg border border-border bg-calendar"><iframe title="Book your free breakdown with Yazdaan Khan" src={`${CALENDLY}?embed=true&theme=light&layout=month_view`} className="booking-calendar" loading="lazy" allow="payment" /></div>
+        <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-border bg-calendar"><iframe title="Book your free breakdown with Yazdaan Khan" src={`${CALENDLY}?embed=true&theme=light&layout=month_view`} className="booking-calendar" loading="lazy" allow="payment" /></div>
         <p className="mt-4 text-center text-sm text-muted-foreground"><a href={CALENDLY} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">Open calendar in a new tab ↗</a></p>
       </section>
 
