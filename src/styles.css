@@ -216,10 +216,10 @@
 }
 .map-loop { display: none; }
 .month-calendar { color-scheme: light; }
-.month-day { min-height: 7.5rem; }
+.month-day { min-height: 4.5rem; }
 .booking-calendar { height: 760px; width: 100%; border: 0; color-scheme: light; }
 @media (max-width: 639px) {
-  .month-day { min-height: 6rem; }
+  .month-day { min-height: 3.5rem; }
   .booking-calendar { height: 940px; }
 }
 @media (min-width: 768px) {
