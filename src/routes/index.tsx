@@ -8,12 +8,12 @@ import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
 
-import proof1 from "@/assets/campaign-proof-1.jpg.asset.json";
-import proof2 from "@/assets/campaign-proof-2.jpg.asset.json";
-import proof3 from "@/assets/campaign-proof-3.jpg.asset.json";
-import proof4 from "@/assets/campaign-proof-4.jpg.asset.json";
-import proof5 from "@/assets/campaign-proof-5.jpg.asset.json";
-import proof6 from "@/assets/campaign-proof-6.jpg.asset.json";
+import proof1 from "/images/campaign-proof-1.jpg";
+import proof2 from "/images/campaign-proof-2.jpg";
+import proof3 from "/images/campaign-proof-3.jpg";
+import proof4 from "/images/campaign-proof-4.jpg";
+import proof5 from "/images/campaign-proof-5.jpg";
+import proof6 from "/images/campaign-proof-6.jpg";
 import { calendarMonth, monthCells, monthlyCallCount } from "@/lib/month-calendar";
 
 export const Route = createFileRoute("/")({
@@ -31,12 +31,12 @@ export const Route = createFileRoute("/")({
 });
 
 const results = [
-  { src: proof1.url, stat: "155", title: "booked appointments", sub: "One clinic account · May 2026 · $23,789 spend" },
-  { src: proof2.url, stat: "29", title: "appointments in 10 days", sub: "September 2025 · $90.23 per booking" },
-  { src: proof3.url, stat: "42", title: "appointments at $27 each", sub: "Two weeks · October 2025 · $1,133.90 spend" },
-  { src: proof4.url, stat: "89", title: "appointments", sub: "Nov – Dec 2025 · $137.12 each" },
-  { src: proof5.url, stat: "82", title: "appointments", sub: "Jan – Feb 2026 · $153.31 each" },
-  { src: proof6.url, stat: "54", title: "appointments", sub: "August 2025 · $105.46 each" },
+  { src: proof1, stat: "155", title: "booked appointments", sub: "One clinic account · May 2026 · $23,789 spend" },
+  { src: proof2, stat: "29", title: "appointments in 10 days", sub: "September 2025 · $90.23 per booking" },
+  { src: proof3, stat: "42", title: "appointments at $27 each", sub: "Two weeks · October 2025 · $1,133.90 spend" },
+  { src: proof4, stat: "89", title: "appointments", sub: "Nov – Dec 2025 · $137.12 each" },
+  { src: proof5, stat: "82", title: "appointments", sub: "Jan – Feb 2026 · $153.31 each" },
+  { src: proof6, stat: "54", title: "appointments", sub: "August 2025 · $105.46 each" },
 ];
 
 
