@@ -219,6 +219,9 @@
 .month-day { min-height: 3.25rem; }
 .booking-embed { width: 100%; min-height: 560px; }
 .booking-embed iframe { border: 0; width: 100%; }
+/* Cal.com's own black, run edge to edge behind the booker so it reads as their
+   dark page rather than a framed card on navy. */
+.booking-band { background: #0f0f0f; padding: 1.75rem 0 2rem; }
 .booking-cta { display: none; }
 @media (max-width: 639px) {
   .month-day { min-height: 2.75rem; }

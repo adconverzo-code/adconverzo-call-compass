@@ -25,11 +25,12 @@ function BookingEmbed({ url, className }: BookingEmbedProps) {
       const Cal = await getCalApi();
       if (cancelled) return;
       Cal("init", { origin });
-      // No colour overrides: Cal.com paints its own authentic dark theme.
+      // Cal.com's own dark token, so the whole canvas paints their black.
       Cal("ui", {
         theme: "dark",
         layout: "month_view",
         hideEventTypeDetails: true,
+        cssVarsPerTheme: { dark: { "cal-bg": "#0f0f0f" }, light: { "cal-bg": "#0f0f0f" } },
       });
       Cal("inline", { elementOrSelector: el, calLink });
     })();
