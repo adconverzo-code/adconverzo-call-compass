@@ -219,7 +219,6 @@ function Index() {
       <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
         <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
         <BookingSection url={CALENDLY} />
-        <p className="booking-link mt-4 text-center text-sm text-muted-foreground"><a href={CALENDLY} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">Open calendar in a new tab ↗</a></p>
       </section>
 
       {/* Footer */}
