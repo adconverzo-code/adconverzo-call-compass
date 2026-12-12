@@ -217,6 +217,14 @@
 .map-loop { display: none; }
 .month-calendar { color-scheme: light; }
 .month-day { min-height: 3.25rem; }
+.booking-embed-wrap {
+  position: relative;
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: rgba(9, 22, 40, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.7);
+}
 .booking-embed { width: 100%; min-height: 560px; }
 .booking-embed iframe { border: 0; width: 100%; }
 .booking-cta { display: none; }

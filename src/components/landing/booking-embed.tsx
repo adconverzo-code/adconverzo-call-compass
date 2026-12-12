@@ -9,7 +9,7 @@ const NARROW = "(max-width: 639px)";
 // The Cal.com booker paints its own canvas, so every surface is made transparent
 // here and the site's navy background shows through the iframe.
 const EMBED_VARS = {
-  "cal-bg": "transparent",
+  "cal-bg": "rgba(9, 22, 40, 0.55)",
   "cal-bg-emphasis": "rgba(83, 162, 199, 0.22)",
   "cal-bg-subtle": "rgba(255, 255, 255, 0.06)",
   "cal-bg-muted": "rgba(255, 255, 255, 0.04)",
@@ -79,7 +79,7 @@ type BookingSectionProps = { url: string };
 export function BookingSection({ url }: BookingSectionProps) {
   return (
     <>
-      <div className="booking-embed-wrap mx-auto max-w-2xl">
+      <div className="booking-embed-wrap mx-auto max-w-5xl">
         <BookingEmbed url={url} className="booking-embed" />
       </div>
       <a
