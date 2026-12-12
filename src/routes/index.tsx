@@ -81,7 +81,7 @@ function Index() {
         </div>
 
         {/* Illustrative monthly calendar */}
-        <div className="relative left-1/2 mt-20 w-[calc(100vw_-_2rem)] max-w-[80rem] -translate-x-1/2 text-left">
+        <div className="relative left-1/2 mt-20 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left">
           <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
               <div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-calendar-blue-ink text-lg font-bold text-calendar">31</div><div><p className="text-xs text-calendar-muted">Your calendar, next month</p><p className="text-lg font-semibold">{calendarMonth}</p></div></div>
