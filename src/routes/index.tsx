@@ -63,7 +63,7 @@ function Index() {
             50+ qualified calls
             <Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" />
           </span>
-          <br className="hidden sm:inline" />
+          <br />
           every month through paid ads.
         </h1>
         <p className="mx-auto mt-10 max-w-2xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
