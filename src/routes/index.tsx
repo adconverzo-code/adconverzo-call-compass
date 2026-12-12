@@ -57,17 +57,18 @@ function Index() {
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32 text-center">
-        <p className="mb-6 font-hand text-2xl sm:text-3xl text-brand">adconverzo</p>
-        <h1 className="mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-normal">
+        <h1 className="mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-normal">
           We'll help you book{" "}
           <span className="relative inline-block">
             50+ qualified calls
             <Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" />
-          </span>{" "}
+          </span>
+          <br className="hidden sm:inline" />
           every month through paid ads.
         </h1>
-        <p className="mx-auto mt-10 max-w-3xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
-          Most businesses run ads that bring clicks, not customers. We build the ads, the page and the booking flow as one system, so real buyers land on your calendar.
+        <p className="mx-auto mt-10 max-w-2xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
+          Ads that bring buyers, not clicks.<br />
+          A system that books qualified calls on autopilot.
         </p>
         <div className="relative mt-14 flex flex-col items-center">
           <Megaphone className="absolute -left-4 -top-6 hidden h-36 w-36 -rotate-12 text-foreground lg:block" />
