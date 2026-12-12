@@ -80,7 +80,6 @@ function Index() {
             Get my free breakdown
           </a>
           </Button>
-          <p className="mt-3 text-sm text-muted-foreground">Free doc for your business. No commitment.</p>
           <div className="pointer-events-none mt-6 flex items-start gap-2 sm:absolute sm:-right-2 sm:top-0 sm:mt-0 lg:right-0">
             <CurvyArrow className="h-12 w-24 text-foreground" />
             <p className="-rotate-6 text-left font-hand text-2xl leading-tight text-foreground">only pay if you<br />get results</p>
