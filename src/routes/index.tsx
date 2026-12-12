@@ -7,9 +7,12 @@ import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
 
-import resultOne from "@/assets/result-usd-1.webp.asset.json";
-import resultTwo from "@/assets/result-usd-2.webp.asset.json";
-import resultThree from "@/assets/result-usd-3.webp.asset.json";
+import proof1 from "@/assets/campaign-proof-1.jpg.asset.json";
+import proof2 from "@/assets/campaign-proof-2.jpg.asset.json";
+import proof3 from "@/assets/campaign-proof-3.jpg.asset.json";
+import proof4 from "@/assets/campaign-proof-4.jpg.asset.json";
+import proof5 from "@/assets/campaign-proof-5.jpg.asset.json";
+import proof6 from "@/assets/campaign-proof-6.jpg.asset.json";
 import { calendarMonth, monthCells, monthlyCallCount } from "@/lib/month-calendar";
 
 export const Route = createFileRoute("/")({
@@ -27,9 +30,12 @@ export const Route = createFileRoute("/")({
 });
 
 const results = [
-  { src: resultOne.url, title: "Commerce revenue", sub: "Shopify analytics · USD" },
-  { src: resultTwo.url, title: "1,947 Meta leads", sub: "Lead-generation campaigns · USD" },
-  { src: resultThree.url, title: "Commerce scale", sub: "Shopify analytics · USD" },
+  { src: proof1.url, stat: "155", title: "booked appointments", sub: "One clinic account · May 2026 · $23,789 spend" },
+  { src: proof2.url, stat: "29", title: "appointments in 10 days", sub: "September 2025 · $90.23 per booking" },
+  { src: proof3.url, stat: "42", title: "appointments at $27 each", sub: "Two weeks · October 2025 · $1,133.90 spend" },
+  { src: proof4.url, stat: "89", title: "appointments", sub: "Nov – Dec 2025 · $137.12 each" },
+  { src: proof5.url, stat: "82", title: "appointments", sub: "Jan – Feb 2026 · $153.31 each" },
+  { src: proof6.url, stat: "54", title: "appointments", sub: "August 2025 · $105.46 each" },
 ];
 
 
@@ -102,7 +108,7 @@ function Index() {
       {/* Results */}
       <section id="results" className="mx-auto max-w-6xl px-6 pb-20 pt-12">
         <Label n="02">real results</Label>
-        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-normal sm:text-5xl">Real campaigns. Real numbers.</h2>
+        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-normal sm:text-5xl">Real campaigns. Real bookings.</h2>
         <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
           {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"], ["1,947", "Meta leads in one account"]].map(([v, l]) => (
             <div key={l}>
@@ -111,14 +117,19 @@ function Index() {
             </div>
           ))}
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {results.map((r) => (
-            <figure key={r.title} className="overflow-hidden rounded-2xl border border-border bg-surface">
-              <img src={r.src} alt={`${r.title} performance dashboard`} loading="lazy" width={800} height={500} className="aspect-[16/10] w-full bg-calendar object-contain" />
-              <figcaption className="p-4"><p className="font-semibold">{r.title}</p><p className="text-sm text-muted-foreground">{r.sub}</p></figcaption>
+        <p className="mt-14 font-hand text-2xl text-brand">Real bookings, straight from Meta Ads Manager ↓</p>
+        <div className="mt-8 columns-1 gap-8 sm:columns-2 lg:columns-3">
+          {results.map((r, i) => (
+            <figure key={r.stat} className={`mb-10 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
+              <div className="rounded-xl bg-calendar p-2 shadow-2xl"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md" /></div>
+              <figcaption className="mt-5 px-1">
+                <p className="text-2xl font-extrabold"><span className="relative inline-block text-4xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></span> {r.title}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{r.sub}</p>
+              </figcaption>
             </figure>
           ))}
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">Campaigns run together with our partner agency, IGX Marketing.</p>
       </section>
 
       {/* People */}
