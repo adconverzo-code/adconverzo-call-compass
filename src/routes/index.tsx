@@ -56,20 +56,19 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32 text-center">
-        <h1 className="mx-auto max-w-6xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-normal text-center">
-          We'll help you book{" "}
+      <section className="mx-auto max-w-7xl px-4 py-14 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:py-32 xl:px-16">
+        <h1 className="mx-auto max-w-6xl text-[clamp(1.125rem,6.2cqw,4.5rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
+          We'll help you book<br />
           <span className="relative inline-block">
             50+ qualified calls
-            <Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" />
-          </span>
-          <br />
+            <Underline className="absolute -bottom-1 left-0 h-2 w-full text-brand sm:-bottom-2 sm:h-4" />
+          </span><br />
           every month through paid ads.
         </h1>
-        <p className="mx-auto mt-10 max-w-2xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl">
           A system that books qualified calls on autopilot.
         </p>
-        <div className="relative mt-14 flex flex-col items-center">
+        <div className="relative mt-8 flex flex-col items-center sm:mt-14">
           <Megaphone className="absolute -left-4 -top-6 hidden h-36 w-36 -rotate-12 text-foreground lg:block" />
           <Button asChild className="btn-lg w-full sm:w-auto">
           <a
@@ -80,7 +79,7 @@ function Index() {
             Get my free breakdown
           </a>
           </Button>
-          <div className="pointer-events-none mt-8 flex items-start gap-2 sm:absolute sm:-right-2 sm:top-0 sm:mt-0 lg:right-0">
+          <div className="pointer-events-none mt-6 flex items-start gap-2 lg:absolute lg:right-0 lg:top-0 lg:mt-0">
             <CurvyArrow className="h-12 w-24 text-foreground" />
             <p className="-rotate-6 text-left font-hand text-2xl sm:text-3xl leading-tight text-foreground">only pay if you<br />get results</p>
           </div>
@@ -96,7 +95,7 @@ function Index() {
             <div className="grid grid-cols-7 border-t border-calendar-line">
               {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <p key={day} className="py-3 text-center text-[10px] font-medium uppercase text-calendar-muted sm:text-xs">{day}</p>)}
               {monthCells.map((cell, index) => <div key={index} className="month-day min-w-0 border-t border-r border-calendar-line px-0.5 py-2 last:border-r-0 sm:px-1.5">
-                {cell && <><p className="mb-1 text-center text-xs text-calendar-muted">{cell.day}</p><div className="space-y-0.5">{cell.calls.map((call, i) => <div key={i} data-calendar-call className={`flex items-center gap-1 overflow-hidden rounded-sm px-1 py-0.5 text-[9px] leading-tight sm:text-[10px] ${i === 1 ? "bg-calendar-green text-calendar-green-ink" : "bg-calendar-blue text-calendar-blue-ink"}`}><span className="shrink-0 font-semibold">{call.time}</span><span className="hidden min-w-0 truncate sm:block">{call.name}</span><span className="sr-only"> {call.label}</span></div>)}</div></>}
+                {cell && <><p className="mb-1 text-center text-xs text-calendar-muted">{cell.day}</p><div className="space-y-0.5">{cell.calls.map((call, i) => <div key={i} data-calendar-call className={`flex items-center justify-center overflow-hidden rounded-sm px-px py-0.5 text-[9px] leading-tight sm:justify-start sm:gap-1 sm:px-1 sm:text-[10px] ${i === 1 ? "bg-calendar-green text-calendar-green-ink" : "bg-calendar-blue text-calendar-blue-ink"}`}><span className="shrink-0 font-semibold tabular-nums">{call.time}</span><span className="hidden min-w-0 truncate sm:block">{call.name}</span><span className="sr-only"> {call.label}</span></div>)}</div></>}
               </div>)}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-calendar-line px-4 py-3 text-[10px] text-calendar-muted"><span>Qualified calls · monthly view</span><span>Illustrative month</span></div>
@@ -109,11 +108,11 @@ function Index() {
       <section id="results" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32">
         <Label n="02">real results</Label>
         <h2 className="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">Real campaigns. Real bookings.</h2>
-        <div className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-16 sm:gap-8 lg:grid-cols-4">
           {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"], ["1,947", "Meta leads in one account"]].map(([v, l]) => (
-            <div key={l}>
-              <p className="relative inline-block text-5xl sm:text-6xl font-extrabold">{v}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></p>
-              <p className="mt-4 text-base sm:text-lg text-muted-foreground">{l}</p>
+            <div key={l} className="min-w-0">
+              <p className="relative inline-block whitespace-nowrap text-[clamp(1.5rem,8vw,2.5rem)] font-extrabold tracking-tight lg:text-5xl xl:text-6xl">{v}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand sm:h-4" /></p>
+              <p className="mt-3 text-sm text-muted-foreground sm:mt-4 sm:text-lg">{l}</p>
             </div>
           ))}
         </div>
@@ -226,7 +225,7 @@ function Index() {
       <footer className="border-t border-border py-12">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
           <p className="font-hand text-xl text-foreground">adconverzo</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <a href="mailto:info@adconverzo.com" className="hover:text-brand">info@adconverzo.com</a>
             <a href="https://wa.me/918591882553" target="_blank" rel="noreferrer" className="hover:text-brand">WhatsApp</a>
           </div>
