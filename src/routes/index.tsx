@@ -56,8 +56,8 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-14 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:py-32 xl:px-16">
-        <h1 className="mx-auto max-w-6xl text-[clamp(1.125rem,6.2cqw,4.5rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
+      <section className="mx-auto max-w-7xl px-4 py-14 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:pb-24 lg:pt-16 xl:px-16 xl:pt-20">
+        <h1 className="mx-auto max-w-6xl text-[clamp(1.125rem,6.2cqw,4.25rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
           We'll help you book<br />
           <span className="relative inline-block">
             50+ qualified calls
@@ -65,11 +65,11 @@ function Index() {
           </span><br />
           every month through paid ads.
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl lg:mt-8">
           A system that books qualified calls on autopilot.
         </p>
-        <div className="relative mt-8 flex flex-col items-center sm:mt-14">
-          <Megaphone className="absolute -left-4 -top-6 hidden h-36 w-36 -rotate-12 text-foreground lg:block" />
+        <div className="relative mx-auto mt-8 flex max-w-none flex-col items-center sm:mt-14 lg:mt-10 lg:max-w-3xl">
+          <Megaphone className="absolute left-16 top-1/2 hidden h-24 w-24 -translate-y-1/2 -rotate-12 text-foreground lg:block" />
           <Button asChild className="btn-lg w-full sm:w-auto">
           <a
             href={CALENDLY}
@@ -79,14 +79,14 @@ function Index() {
             Get my free breakdown
           </a>
           </Button>
-          <div className="pointer-events-none mt-6 flex items-start gap-2 lg:absolute lg:right-0 lg:top-0 lg:mt-0">
+          <div className="pointer-events-none mt-6 flex items-start gap-2 lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:gap-1 [&>svg]:lg:w-14 [&>p]:lg:text-2xl">
             <CurvyArrow className="h-12 w-24 text-foreground" />
             <p className="-rotate-6 text-left font-hand text-2xl sm:text-3xl leading-tight text-foreground">only pay if you<br />get results</p>
           </div>
         </div>
 
         {/* Illustrative monthly calendar */}
-        <div className="relative left-1/2 mt-20 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left">
+        <div className="relative left-1/2 mt-20 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left lg:mt-14">
           <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
               <div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-calendar-blue-ink text-lg font-bold text-calendar">31</div><div><p className="text-xs text-calendar-muted">Your calendar, next month</p><p className="text-lg font-semibold">{calendarMonth}</p></div></div>
@@ -117,10 +117,10 @@ function Index() {
           ))}
         </div>
         <p className="mt-16 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
-        <div className="mt-12 columns-1 gap-10 sm:columns-2 lg:columns-3">
+        <div className="mt-12 columns-1 gap-10 sm:columns-2 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
           {results.map((r, i) => (
-            <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
-              <div className="rounded-xl bg-calendar p-2 shadow-2xl"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md" /></div>
+            <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0 lg:mb-0 lg:rotate-0`}>
+              <div className="rounded-xl bg-calendar p-2 shadow-2xl lg:aspect-video"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md lg:h-full lg:object-contain" /></div>
               <figcaption className="mt-6 px-2">
                 <p className="text-3xl font-extrabold"><span className="relative inline-block text-5xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span> {r.title}</p>
                 <p className="mt-3 text-base text-muted-foreground">{r.sub}</p>
@@ -172,11 +172,11 @@ function Index() {
 
       {/* Mechanism */}
       <section id="mechanism" className="bg-surface py-24">
-        <div className="mx-auto max-w-5xl px-6">
+        <div className="mx-auto max-w-5xl px-6 lg:max-w-7xl lg:px-12 xl:px-16">
           <Label n="05">the mechanism</Label>
           <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">The Mechanism (How It Works in 3 Steps)</h2>
           <p className="mt-6 font-hand text-2xl text-brand">We do the work. You take the calls.</p>
-          <div className="mechanism-map mt-14">
+          <div className="mechanism-map mt-14 lg:[&>.map-node:nth-child(2)]:mt-0! lg:[&_.map-connector]:top-1/2! lg:[&_.map-connector]:-translate-y-1/2 lg:[&_.map-connector]:transform-none!">
             {mechanismSteps.map((step) => (
               <article key={step.n} className="map-node">
                 <div className="sketch-panel h-full">
