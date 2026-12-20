@@ -57,13 +57,13 @@ function Index() {
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-4 py-14 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:pb-24 lg:pt-16 xl:px-16 xl:pt-20">
-        <h1 className="mx-auto max-w-6xl text-[clamp(1.125rem,6.2cqw,4.25rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
-          We'll help you book<br />
-          <span className="relative inline-block">
-            50+ qualified calls
+        <h1 className="mx-auto max-w-6xl text-[clamp(1rem,5.2cqw,3.75rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
+          <span className="block whitespace-nowrap">We'll help you book</span>
+          <span className="relative inline-block whitespace-nowrap">
+            50+ qualified calls every month
             <Underline className="absolute -bottom-1 left-0 h-2 w-full text-brand sm:-bottom-2 sm:h-4" />
-          </span><br />
-          every month through paid ads.
+          </span>
+          <span className="block whitespace-nowrap">through paid ads</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl lg:mt-8">
           A system that books qualified calls on autopilot.
@@ -105,10 +105,10 @@ function Index() {
       </section>
 
       {/* Results */}
-      <section id="results" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32">
+      <section id="results" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-24 sm:py-32 lg:py-40">
         <Label n="02">real results</Label>
         <h2 className="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">Real campaigns. Real bookings.</h2>
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-16 sm:gap-8 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-12 sm:mt-20 sm:gap-12 lg:grid-cols-4">
           {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"], ["1,947", "Meta leads in one account"]].map(([v, l]) => (
             <div key={l} className="min-w-0">
               <p className="relative inline-block whitespace-nowrap text-[clamp(1.5rem,8vw,2.5rem)] font-extrabold tracking-tight lg:text-5xl xl:text-6xl">{v}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand sm:h-4" /></p>
@@ -116,12 +116,12 @@ function Index() {
             </div>
           ))}
         </div>
-        <p className="mt-16 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
-        <div className="mt-12 columns-1 gap-10 sm:columns-2 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+        <p className="mt-24 sm:mt-28 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
+        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
           {results.map((r, i) => (
-            <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0 lg:mb-0 lg:rotate-0`}>
+            <figure key={r.stat} className={`min-w-0 ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0 lg:rotate-0`}>
               <div className="rounded-xl bg-calendar p-2 shadow-2xl lg:aspect-video"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md lg:h-full lg:object-contain" /></div>
-              <figcaption className="mt-6 px-2">
+              <figcaption className="mt-8 px-2">
                 <p className="text-3xl font-extrabold"><span className="relative inline-block text-5xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span> {r.title}</p>
                 <p className="mt-3 text-base text-muted-foreground">{r.sub}</p>
               </figcaption>
@@ -131,7 +131,7 @@ function Index() {
       </section>
 
       {/* People */}
-      <section id="client-stories" className="border-y border-border py-20 sm:py-28 lg:py-32">
+      <section id="client-stories" className="border-y border-border py-24 sm:py-32 lg:py-40">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex items-end justify-between gap-4">
             <div><Label n="03">client stories</Label><h2 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">People behind the results</h2></div>
@@ -142,11 +142,11 @@ function Index() {
       </section>
 
       {/* Problem */}
-      <section id="problem" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-28 lg:py-32">
+      <section id="problem" className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16 py-24 sm:py-32 lg:py-40">
         <Label n="04">the problem</Label>
         <h2 className="mt-4 max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">Stop paying for clicks that never call.</h2>
         <p className="mt-8 max-w-3xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">A report full of reach doesn't fill your calendar. When the ad, the page and the follow-up don't connect, good prospects disappear between the clicks.</p>
-        <div className="mt-16 grid items-stretch gap-12 md:grid-cols-2">
+        <div className="mt-20 grid items-stretch gap-14 md:grid-cols-2 lg:gap-20">
           <article className="sketch-panel p-8 sm:p-10">
             <SketchFrame className="sketch-outline text-muted-foreground/60" />
             <div className="flex items-center gap-3"><X className="h-8 w-8 shrink-0 text-destructive" aria-hidden /><p className="-rotate-2 font-hand text-3xl">what's going wrong</p></div>
@@ -171,15 +171,15 @@ function Index() {
       </section>
 
       {/* Mechanism */}
-      <section id="mechanism" className="bg-surface py-24">
+      <section id="mechanism" className="bg-surface py-24 sm:py-32 lg:py-40">
         <div className="mx-auto max-w-5xl px-6 lg:max-w-7xl lg:px-12 xl:px-16">
           <Label n="05">the mechanism</Label>
           <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">The Mechanism (How It Works in 3 Steps)</h2>
           <p className="mt-6 font-hand text-2xl text-brand">We do the work. You take the calls.</p>
-          <div className="mechanism-map mt-14 lg:[&>.map-node:nth-child(2)]:mt-0! lg:[&_.map-connector]:top-1/2! lg:[&_.map-connector]:-translate-y-1/2 lg:[&_.map-connector]:transform-none!">
+          <div className="mechanism-map mt-20 lg:[&>.map-node:nth-child(2)]:mt-0! lg:[&_.map-connector]:top-1/2! lg:[&_.map-connector]:-translate-y-1/2 lg:[&_.map-connector]:transform-none!">
             {mechanismSteps.map((step) => (
               <article key={step.n} className="map-node">
-                <div className="sketch-panel h-full">
+                <div className="sketch-panel h-full sm:p-10">
                   <SketchFrame className="sketch-outline text-brand/70" />
                   <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand">0{step.n}</span><step.icon className="h-9 w-9 text-brand" strokeWidth={1.5} aria-hidden /></div>
                   <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
@@ -198,12 +198,12 @@ function Index() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl px-6 py-24">
+      <section id="faq" className="mx-auto max-w-4xl px-6 py-24 sm:py-32 lg:py-40">
         <Label n="06">faq</Label>
         <h2 className="mt-3 text-3xl font-extrabold tracking-normal sm:text-4xl">Before we work together</h2>
-        <div className="mt-10 divide-y divide-border border-y border-border">
+        <div className="mt-16 divide-y divide-border border-y border-border">
           {faqs.map(([q, a]) => (
-            <details key={q} className="group py-5">
+            <details key={q} className="group py-8">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                 {q}<span className="shrink-0 text-brand transition group-open:rotate-45">+</span>
               </summary>
@@ -214,8 +214,8 @@ function Index() {
       </section>
 
       {/* Live booking calendar */}
-      <section id="booking" className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="mb-10 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
+      <section id="booking" className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
+        <div className="mb-16 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
         <div className="booking-box mx-auto max-w-5xl">
           <BookingSection url={CALENDLY} />
         </div>

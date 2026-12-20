@@ -40,17 +40,17 @@ export function CaseStudies() {
   const [open, setOpen] = useState<Study | null>(null);
   return (
     <>
-      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="mt-16 grid grid-cols-2 gap-6 sm:mt-20 sm:gap-8 lg:grid-cols-4 lg:gap-10">
         {studies.map((s) => (
           <button key={s.slug} type="button" onClick={() => setOpen(s)} className="group overflow-hidden rounded-2xl border border-border bg-surface text-left transition hover:-translate-y-1 hover:border-brand/60">
             <div className="relative overflow-hidden">
               <img src={clientPortraits[s.slug]} alt={s.name} loading="lazy" width={400} height={400} className="aspect-square w-full object-cover transition group-hover:scale-105" />
               <span className="absolute bottom-2 left-2 rounded-full bg-background/85 px-2.5 py-1 text-xs font-bold text-brand">{s.headline}</span>
             </div>
-            <div className="p-3">
+            <div className="p-4 sm:p-5">
               <p className="text-sm font-semibold">{s.name}</p>
               <p className="truncate text-xs text-muted-foreground">{s.company}</p>
-              <p className="mt-2 font-hand text-sm text-brand">read the story →</p>
+              <p className="mt-4 font-hand text-base text-brand">read the story →</p>
             </div>
           </button>
         ))}
