@@ -8,12 +8,12 @@ import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
 
-import proof1 from "/images/campaign-proof-1.jpg";
-import proof2 from "/images/campaign-proof-2.jpg";
-import proof3 from "/images/campaign-proof-3.jpg";
-import proof4 from "/images/campaign-proof-4.jpg";
-import proof5 from "/images/campaign-proof-5.jpg";
-import proof6 from "/images/campaign-proof-6.jpg";
+const proof1 = "/images/campaign-proof-1.jpg";
+const proof2 = "/images/campaign-proof-2.jpg";
+const proof3 = "/images/campaign-proof-3.jpg";
+const proof4 = "/images/campaign-proof-4.jpg";
+const proof5 = "/images/campaign-proof-5.jpg";
+const proof6 = "/images/campaign-proof-6.jpg";
 import { calendarMonth, monthCells, monthlyCallCount } from "@/lib/month-calendar";
 
 export const Route = createFileRoute("/")({
@@ -56,8 +56,8 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-14 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:pb-24 lg:pt-16 xl:px-16 xl:pt-20">
-        <h1 className="mx-auto max-w-6xl text-[clamp(1rem,5.2cqw,3.75rem)] font-extrabold leading-[1.15] tracking-tight lg:tracking-normal">
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-10 text-center [container-type:inline-size] sm:px-8 sm:py-28 lg:px-12 lg:pb-24 lg:pt-16 xl:px-16 xl:pt-20">
+        <h1 className="mx-auto max-w-6xl text-[7cqw] font-extrabold leading-[1.2] tracking-[-0.045em] sm:text-[clamp(1rem,5.2cqw,3.75rem)] sm:leading-[1.15] sm:tracking-tight lg:tracking-normal">
           <span className="block whitespace-nowrap">We'll help you book</span>
           <span className="relative inline-block whitespace-nowrap">
             50+ qualified calls every month
@@ -65,7 +65,7 @@ function Index() {
           </span>
           <span className="block whitespace-nowrap">through paid ads</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl lg:mt-8">
+        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:mt-10 sm:text-2xl lg:mt-8">
           A system that books qualified calls on autopilot.
         </p>
         <div className="relative mx-auto mt-8 flex max-w-none flex-col items-center sm:mt-14 lg:mt-10 lg:max-w-3xl">
@@ -86,7 +86,7 @@ function Index() {
         </div>
 
         {/* Illustrative monthly calendar */}
-        <div className="relative left-1/2 mt-20 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left lg:mt-14">
+        <div className="relative left-1/2 mt-12 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left sm:mt-20 lg:mt-14">
           <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
               <div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-calendar-blue-ink text-lg font-bold text-calendar">31</div><div><p className="text-xs text-calendar-muted">Your calendar, next month</p><p className="text-lg font-semibold">{calendarMonth}</p></div></div>

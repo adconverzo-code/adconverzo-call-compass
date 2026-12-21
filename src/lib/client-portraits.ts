@@ -1,11 +1,11 @@
-import portrait0 from "/images/brad-robinson.webp";
-import portrait1 from "/images/cj-edgington.webp";
-import portrait2 from "/images/jared-schmitt.webp";
-import portrait3 from "/images/joseph-barclay.webp";
-import portrait4 from "/images/nicolas-r.webp";
-import portrait5 from "/images/rick-love.webp";
-import portrait6 from "/images/spencer-freiman.webp";
-import portrait7 from "/images/niall-vallely.webp";
+const portrait0 = "/images/brad-robinson.webp";
+const portrait1 = "/images/cj-edgington.webp";
+const portrait2 = "/images/jared-schmitt.webp";
+const portrait3 = "/images/joseph-barclay.webp";
+const portrait4 = "/images/nicolas-r.webp";
+const portrait5 = "/images/rick-love.webp";
+const portrait6 = "/images/spencer-freiman.webp";
+const portrait7 = "/images/niall-vallely.webp";
 
 export const clientPortraits: Record<string, string> = {
   "brad-robinson": portrait0,
