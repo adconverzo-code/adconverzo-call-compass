@@ -30,6 +30,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const proofSizes = [[1290, 1761], [1284, 1183], [903, 622], [1290, 1792], [1290, 1754], [1024, 999]] as const;
+
 const results = [
   { src: proof1, stat: "155", title: "booked appointments", sub: "One clinic account · May 2026 · $23,789 spend" },
   { src: proof2, stat: "29", title: "appointments in 10 days", sub: "September 2025 · $90.23 per booking" },
@@ -118,10 +120,10 @@ function Index() {
         </div>
         <Link to="/results" className="mt-12 inline-flex items-center gap-3 border-b border-brand pb-2 font-hand text-2xl text-brand">Explore all 12 case studies <ArrowRight className="h-5 w-5" /></Link>
         <p className="mt-24 sm:mt-28 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
+        <div className="mt-14 columns-1 gap-10 sm:columns-2 lg:columns-3">
           {results.map((r, i) => (
-            <figure key={r.stat} className={`min-w-0 ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0 lg:rotate-0`}>
-              <div className="rounded-xl bg-calendar p-2 shadow-2xl lg:aspect-video"><img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} loading="lazy" className="w-full rounded-md lg:h-full lg:object-contain" /></div>
+            <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
+              <img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} width={proofSizes[i]?.[0]} height={proofSizes[i]?.[1]} loading="eager" fetchPriority="low" className="block h-auto w-full rounded-xl shadow-2xl" />
               <figcaption className="mt-8 px-2">
                 <p className="text-3xl font-extrabold"><span className="relative inline-block text-5xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span> {r.title}</p>
                 <p className="mt-3 text-base text-muted-foreground">{r.sub}</p>
