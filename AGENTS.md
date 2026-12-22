@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The whole site is one page in src/routes/index.tsx; hand-drawn SVG doodles live in src/components/landing/doodles.tsx. Why: owner wants a single page with no header.
+- The home page stays in src/routes/index.tsx without a header; /results is a separate case-study page. Reuse hand-drawn SVG doodles from src/components/landing/doodles.tsx so both pages share the owner's theme.
 - The booking link is the CALENDLY constant at the top of src/routes/index.tsx. Why: one place to change it.
 - Keep mechanism data in a browser-safe src/lib module; the single-page route renders it so the three-step count is testable.
 - Reuse doodle SVGs for sketch frames and map connectors, with responsive positioning in global CSS; this keeps the diagrams readable without embedding text inside SVGs.

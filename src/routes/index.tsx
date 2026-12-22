@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/landing/case-studies";
 import { BookingSection } from "@/components/landing/booking-embed";
 import { CurvyArrow, Megaphone, Underline, SketchFrame, MapArrow, LoopArrow } from "@/components/landing/doodles";
@@ -116,6 +116,7 @@ function Index() {
             </div>
           ))}
         </div>
+        <Link to="/results" className="mt-12 inline-flex items-center gap-3 border-b border-brand pb-2 font-hand text-2xl text-brand">Explore all 12 case studies <ArrowRight className="h-5 w-5" /></Link>
         <p className="mt-24 sm:mt-28 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
         <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
           {results.map((r, i) => (
