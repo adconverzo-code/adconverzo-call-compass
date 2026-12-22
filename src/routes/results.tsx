@@ -1,7 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowUpRight, Expand } from "lucide-react";
-import { Underline, Sparkle } from "@/components/landing/doodles";
+import { Expand } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import proof1 from "@/assets/results-study-1.png.asset.json";
 import proof2 from "@/assets/results-study-2.png.asset.json";
@@ -47,28 +46,16 @@ function ResultsPage() {
   const [selected, setSelected] = useState<(typeof campaigns)[number] | null>(null);
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-        <div className="pt-8 sm:pt-12"><Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-brand"><ArrowLeft className="h-4 w-4" />Back to AdConverzo</Link></div>
-        <section className="relative pb-16 pt-16 text-center sm:pb-24 sm:pt-24">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">AdConverzo · Campaign case studies</p>
-          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:text-7xl">Real campaigns.<br /><span className="relative inline-block">Measurable impact.<Underline className="absolute -bottom-3 left-0 h-4 w-full text-brand sm:h-5" /></span></h1>
-          <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">The businesses. The numbers. The story behind every result.</p>
-          <p className="mt-6 -rotate-2 font-hand text-2xl text-brand">less talk. more proof. ↓</p>
-          <Sparkle className="absolute right-0 top-20 hidden h-12 w-12 rotate-12 text-brand lg:block" />
-          <div className="mt-16 grid grid-cols-3 gap-4 border-y border-border py-8 sm:mt-20 sm:gap-10 sm:py-10">
-            {[["$500K+", "ad spend managed"], ["1,200+", "creatives tested"], ["$4.7M+", "revenue generated"]].map(([value, label]) => <div key={label}><p className="text-xl font-extrabold sm:text-4xl lg:text-5xl">{value}</p><p className="mt-3 text-xs text-muted-foreground sm:text-base">{label}</p></div>)}
-          </div>
-        </section>
-        <section aria-label="Campaign case studies" className="pb-24 sm:pb-32">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4"><h2 className="text-2xl font-bold sm:text-3xl">12 stories. Real business context.</h2><p className="font-hand text-xl text-brand">click a dashboard to look closer ↗</p></div>
-          <div className="grid items-start gap-x-12 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-10 lg:px-12">
+        <section aria-label="Campaign case studies" className="pb-24 pt-8 sm:pb-32 sm:pt-12">
+          <div className="grid items-start gap-y-20 sm:gap-y-28">
             {campaigns.map((campaign, index) => <article key={campaign.name} className="min-w-0 border-t border-brand/40 pt-6">
               <div className="flex items-center gap-3"><span className="font-hand text-2xl text-brand">{String(index + 1).padStart(2, "0")}</span><p className="text-xs text-muted-foreground">{campaign.place}</p></div>
               <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">{campaign.name}</h3>
               <p className="mt-3 font-hand text-xl text-brand">{campaign.headline}</p>
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
-              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className="group relative block w-full overflow-hidden rounded-xl border border-border bg-calendar p-3 text-calendar-ink transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
-                <img src={campaign.image} alt={`${campaign.name} original Meta campaign dashboard`} loading="lazy" width={1600} height={900} className="aspect-video w-full object-contain" />
+              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className="group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                <img src={campaign.image} alt={`${campaign.name} original Meta campaign dashboard`} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className="block h-auto max-h-[900px] w-full object-contain object-left" />
                 <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />Look closer</span>
               </button>
               <div className="mt-7 grid grid-cols-3 gap-4 border-b border-border pb-7">
@@ -79,13 +66,12 @@ function ResultsPage() {
           </div>
           <p className="mt-16 max-w-3xl text-sm leading-relaxed text-muted-foreground">Figures and screenshots are from the supplied AdConverzo case-study deck. Revenue is reported in the deck, not independently verified by the Meta screenshots. Reporting periods and result types vary; past performance does not guarantee future results.</p>
         </section>
-        <section className="border-t border-border py-16 text-center sm:py-24"><p className="font-hand text-2xl text-brand">your business could be the next story</p><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">Let’s find your next opportunity.</h2><Link to="/" hash="booking" className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-colors hover:bg-primary/90">Get my free breakdown<ArrowUpRight className="h-5 w-5" /></Link></section>
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-8 text-sm text-muted-foreground"><Link to="/" className="font-hand text-xl text-foreground">adconverzo</Link><a href="mailto:info@adconverzo.com" className="hover:text-brand">info@adconverzo.com</a><p>© 2026 AdConverzo</p></footer>
+
       </div>
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-h-[90vh] max-w-6xl overflow-auto border-border bg-background text-foreground">
           <DialogTitle>{selected?.name}</DialogTitle><DialogDescription className="text-muted-foreground">Original Meta dashboard evidence. Scroll to inspect the screenshot.</DialogDescription>
-          {selected && <div className="overflow-auto rounded-lg bg-calendar p-3"><img src={selected.image} alt={`${selected.name} enlarged Meta dashboard`} className="h-auto w-full min-w-[800px]" /></div>}
+          {selected && <div className="overflow-auto"><img src={selected.image} alt={`${selected.name} enlarged Meta dashboard`} className="h-auto w-full min-w-[800px]" /></div>}
         </DialogContent>
       </Dialog>
     </main>
