@@ -42,6 +42,16 @@ const campaigns = [
   { name: "Roofing contractor", place: "Location undisclosed · Roofing", headline: "More than 4,000 inquiries, measured in Meta.", result: "4,105", label: "on-Facebook leads", cost: "$9.31", costLabel: "cost per lead", revenue: "$130,000+", spend: "$38,203.06", story: "The highlighted campaign row links the volume of on-Facebook form submissions to the spend required to generate them.", image: proof12.url },
 ];
 
+function DashboardImage({ campaign, enlarged = false }: { campaign: (typeof campaigns)[number]; enlarged?: boolean }) {
+  const alt = `${campaign.name} ${enlarged ? "enlarged Meta dashboard" : "original Meta campaign dashboard"}`;
+  if (campaign.image === proof10.url) {
+    return <div className={`relative aspect-[1046/248] overflow-hidden ${enlarged ? "min-w-[800px]" : "w-full"}`}>
+      <img src={campaign.image} alt={alt} loading="lazy" className="absolute max-w-none" style={{ width: "114.723%", height: "auto", left: "-7.361%", top: "-58.871%" }} />
+    </div>;
+  }
+  return <img src={campaign.image} alt={alt} loading={campaign.image === proof1.url ? "eager" : "lazy"} fetchPriority={campaign.image === proof1.url ? "high" : "auto"} className={enlarged ? "h-auto w-full min-w-[800px]" : "block h-auto max-h-[900px] w-full object-contain object-left"} />;
+}
+
 function ResultsPage() {
   const [selected, setSelected] = useState<(typeof campaigns)[number] | null>(null);
   return (
@@ -54,12 +64,12 @@ function ResultsPage() {
               <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">{campaign.name}</h3>
               <p className="mt-3 font-hand text-xl text-brand">{campaign.headline}</p>
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
-              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className="group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
-                <img src={campaign.image} alt={`${campaign.name} original Meta campaign dashboard`} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} className="block h-auto max-h-[900px] w-full object-contain object-left" />
+              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 8 ? "max-w-xl" : ""}`}>
+                <DashboardImage campaign={campaign} />
                 <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />Look closer</span>
               </button>
-              <div className="mt-7 grid grid-cols-3 gap-4 border-b border-border pb-7">
-                {[[campaign.cost, campaign.costLabel], [campaign.spend, "ad spend"], [campaign.revenue, "reported revenue"]].map(([value, label]) => <div key={label} className="min-w-0"><p className="text-base font-bold sm:text-xl">{value}</p><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{label}</p></div>)}
+              <div className="mt-7 grid grid-cols-1 gap-6 min-[400px]:grid-cols-3 sm:gap-8 border-b border-border pb-7">
+                {[[campaign.cost, campaign.costLabel], [campaign.spend, "ad spend"], [campaign.revenue, "reported revenue"]].map(([value, label]) => <div key={label} className="min-w-0"><p className="text-xl font-bold tracking-tight sm:text-3xl">{value}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{label}</p></div>)}
               </div>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground">{campaign.story}</p>
             </article>)}
@@ -71,7 +81,7 @@ function ResultsPage() {
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-h-[90vh] max-w-6xl overflow-auto border-border bg-background text-foreground">
           <DialogTitle>{selected?.name}</DialogTitle><DialogDescription className="text-muted-foreground">Original Meta dashboard evidence. Scroll to inspect the screenshot.</DialogDescription>
-          {selected && <div className="overflow-auto"><img src={selected.image} alt={`${selected.name} enlarged Meta dashboard`} className="h-auto w-full min-w-[800px]" /></div>}
+          {selected && <div className="overflow-auto"><DashboardImage campaign={selected} enlarged /></div>}
         </DialogContent>
       </Dialog>
     </main>
