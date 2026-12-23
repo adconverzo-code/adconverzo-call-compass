@@ -46,7 +46,7 @@ function DashboardImage({ campaign, enlarged = false }: { campaign: (typeof camp
   const alt = `${campaign.name} ${enlarged ? "enlarged Meta dashboard" : "original Meta campaign dashboard"}`;
   if (campaign.image === proof10.url) {
     return <div className={`relative aspect-[1046/248] overflow-hidden ${enlarged ? "min-w-[800px]" : "w-full"}`}>
-      <img src={campaign.image} alt={alt} loading="lazy" className="absolute max-w-none" style={{ width: "114.723%", height: "auto", left: "-7.361%", top: "-58.871%" }} />
+      <img src={campaign.image} alt={alt} width={1200} height={540} loading="eager" className="absolute max-w-none" style={{ width: "114.723%", height: "auto", left: "-7.361%", top: "-58.871%" }} />
     </div>;
   }
   return <img src={campaign.image} alt={alt} loading={campaign.image === proof1.url ? "eager" : "lazy"} fetchPriority={campaign.image === proof1.url ? "high" : "auto"} className={enlarged ? "h-auto w-full min-w-[800px]" : "block h-auto max-h-[900px] w-full object-contain object-left"} />;
