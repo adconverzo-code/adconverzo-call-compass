@@ -45,15 +45,31 @@ const campaigns = [
 // Keep asset requests on Lovable's published host when this page is deployed elsewhere.
 const RESULTS_ASSET_ORIGIN = "https://adconverzo-call-compass.lovable.app";
 
+const dashboardSizes: Record<string, { width: number; height: number }> = {
+  [proof1.url]: { width: 1176, height: 543 },
+  [proof2.url]: { width: 792, height: 252 },
+  [proof3.url]: { width: 2228, height: 2275 },
+  [proof4.url]: { width: 1671, height: 647 },
+  [proof5.url]: { width: 1320, height: 2465 },
+  [proof6.url]: { width: 1837, height: 856 },
+  [proof7.url]: { width: 1255, height: 440 },
+  [proof8.url]: { width: 2770, height: 787 },
+  [proof9.url]: { width: 1114, height: 1092 },
+  [proof10.url]: { width: 1200, height: 540 },
+  [proof11.url]: { width: 2450, height: 466 },
+  [proof12.url]: { width: 1200, height: 303 },
+};
+
 function DashboardImage({ campaign, enlarged = false }: { campaign: (typeof campaigns)[number]; enlarged?: boolean }) {
   const imageUrl = `${RESULTS_ASSET_ORIGIN}${campaign.image}`;
+  const size = dashboardSizes[campaign.image] ?? { width: 1200, height: 540 };
   const alt = `${campaign.name} ${enlarged ? "enlarged Meta dashboard" : "original Meta campaign dashboard"}`;
   if (campaign.image === proof10.url) {
-    return <div className={`relative aspect-[1046/248] overflow-hidden ${enlarged ? "min-w-[800px]" : "w-full"}`}>
-      <img src={imageUrl} alt={alt} width={1200} height={540} loading="eager" className="absolute max-w-none" style={{ width: "114.723%", height: "auto", left: "-7.361%", top: "-58.871%" }} />
+    return <div className="relative aspect-[1046/248] overflow-hidden" style={{ width: enlarged ? 1046 : "100%", maxWidth: 1046 }}>
+      <img src={imageUrl} alt={alt} width={1200} height={540} loading="eager" className="absolute max-w-none" style={enlarged ? { width: 1200, height: 540, left: -77, top: -146 } : { width: "114.723%", height: "auto", left: "-7.361%", top: "-58.871%" }} />
     </div>;
   }
-  return <img src={imageUrl} alt={alt} loading={campaign.image === proof1.url ? "eager" : "lazy"} fetchPriority={campaign.image === proof1.url ? "high" : "auto"} className={enlarged ? "h-auto w-full min-w-[800px]" : "block h-auto max-h-[900px] w-full object-contain object-left"} />;
+  return <img src={imageUrl} alt={alt} width={size.width} height={size.height} loading={enlarged || campaign.image === proof1.url ? "eager" : "lazy"} fetchPriority={campaign.image === proof1.url ? "high" : "auto"} className={enlarged ? "block h-auto max-w-none" : "block h-auto w-full object-contain object-left"} style={enlarged ? { width: size.width } : { maxWidth: Math.min(size.width, size.width * 900 / size.height) }} />;
 }
 
 function ResultsPage() {
@@ -70,7 +86,7 @@ function ResultsPage() {
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
               <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 8 ? "max-w-xl" : ""}`}>
                 <DashboardImage campaign={campaign} />
-                <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />Look closer</span>
+                <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />View full resolution</span>
               </button>
               <div className="mt-7 grid grid-cols-1 gap-6 min-[400px]:grid-cols-3 sm:gap-8 border-b border-border pb-7">
                 {[[campaign.cost, campaign.costLabel], [campaign.spend, "ad spend"], [campaign.revenue, "reported revenue"]].map(([value, label]) => <div key={label} className="min-w-0"><p className="text-xl font-bold tracking-tight sm:text-3xl">{value}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{label}</p></div>)}
@@ -84,8 +100,11 @@ function ResultsPage() {
       </div>
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-h-[90vh] max-w-6xl overflow-auto border-border bg-background text-foreground">
-          <DialogTitle>{selected?.name}</DialogTitle><DialogDescription className="text-muted-foreground">Original Meta dashboard evidence. Scroll to inspect the screenshot.</DialogDescription>
-          {selected && <div className="overflow-auto"><DashboardImage campaign={selected} enlarged /></div>}
+          <DialogTitle>{selected?.name}</DialogTitle><DialogDescription className="text-muted-foreground">Full-resolution original. Scroll sideways or down to inspect the dashboard without stretching it.</DialogDescription>
+          {selected && <>
+            <div className="min-w-0 overflow-auto"><DashboardImage campaign={selected} enlarged /></div>
+            <a href={`${RESULTS_ASSET_ORIGIN}${selected.image}`} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-brand underline underline-offset-4">Open original image ↗</a>
+          </>}
         </DialogContent>
       </Dialog>
     </main>
