@@ -84,7 +84,7 @@ function ResultsPage() {
               <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">{campaign.name}</h3>
               <p className="mt-3 font-hand text-xl text-brand">{campaign.headline}</p>
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
-              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 5 ? "max-w-2xl" : index === 8 ? "max-w-xl" : ""}`}>
+              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 4 ? "max-w-xs" : index === 8 ? "max-w-xl" : ""}`}>
                 <DashboardImage campaign={campaign} />
                 <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />View full resolution</span>
               </button>
