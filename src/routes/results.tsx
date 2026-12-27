@@ -84,12 +84,14 @@ function ResultsPage() {
               <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">{campaign.name}</h3>
               <p className="mt-3 font-hand text-xl text-brand">{campaign.headline}</p>
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
+              <div className={index === 4 ? "grid items-center gap-7 sm:grid-cols-[20rem_minmax(0,1fr)] sm:gap-12" : ""}>
               <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 4 ? "max-w-xs" : index === 8 ? "max-w-xl" : ""}`}>
                 <DashboardImage campaign={campaign} />
                 <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />View full resolution</span>
               </button>
-              <div className="mt-7 grid grid-cols-1 gap-6 min-[400px]:grid-cols-3 sm:gap-8 border-b border-border pb-7">
+              <div className={index === 4 ? "grid grid-cols-1 gap-6 border-b border-border pb-7 min-[400px]:grid-cols-3 sm:grid-cols-1 sm:gap-10 sm:border-b-0 sm:border-l sm:py-6 sm:pl-10" : "mt-7 grid grid-cols-1 gap-6 min-[400px]:grid-cols-3 sm:gap-8 border-b border-border pb-7"}>
                 {[[campaign.cost, campaign.costLabel], [campaign.spend, "ad spend"], [campaign.revenue, "reported revenue"]].map(([value, label]) => <div key={label} className="min-w-0"><p className="text-xl font-bold tracking-tight sm:text-3xl">{value}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{label}</p></div>)}
+              </div>
               </div>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground">{campaign.story}</p>
             </article>)}
