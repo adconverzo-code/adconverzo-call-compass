@@ -79,15 +79,15 @@ function ResultsPage() {
       <div className="mx-auto max-w-6xl px-5 sm:px-10 lg:px-12">
         <section aria-label="Campaign case studies" className="pb-24 pt-8 sm:pb-32 sm:pt-12">
           <div className="grid items-start gap-y-20 sm:gap-y-28">
-            {campaigns.map((campaign, index) => <article key={campaign.name} className="min-w-0 border-t border-brand/40 pt-6">
-              <div className="flex items-center gap-3"><span className="font-hand text-2xl text-brand">{String(index + 1).padStart(2, "0")}</span><p className="text-xs text-muted-foreground">{campaign.place}</p></div>
+            {campaigns.map((campaign, index) => <article key={campaign.name} id={campaign.image === proof10.url ? "rtg-cabinets" : undefined} className="min-w-0 border-t border-brand/40 pt-6">
+              <div className="flex items-center gap-3"><span className="font-hand text-2xl text-brand-ink">{String(index + 1).padStart(2, "0")}</span><p className="text-xs text-muted-foreground">{campaign.place}</p></div>
               <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">{campaign.name}</h3>
-              <p className="mt-3 font-hand text-xl text-brand">{campaign.headline}</p>
+              <p className="mt-3 font-hand text-xl text-brand-ink">{campaign.headline}</p>
               <div className="my-8 flex flex-wrap items-end gap-x-5 gap-y-2"><p className="text-6xl font-extrabold tracking-tight sm:text-7xl">{campaign.result}</p><p className="pb-2 text-lg text-muted-foreground">{campaign.label}</p></div>
               <div className={index === 4 ? "grid items-center gap-7 sm:grid-cols-[20rem_minmax(0,1fr)] sm:gap-12" : ""}>
-              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 4 ? "max-w-xs" : index === 8 ? "max-w-xl" : ""}`}>
+              <button type="button" aria-label={`View ${campaign.name} dashboard`} onClick={() => setSelected(campaign)} className={`group relative block w-full overflow-hidden rounded-md ring-1 ring-border hover:ring-brand text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${index === 4 ? "max-w-xs" : index === 8 ? "max-w-xl" : ""}`}>
                 <DashboardImage campaign={campaign} />
-                <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-background px-3 py-2 text-xs text-foreground"><Expand className="h-3 w-3" />View full resolution</span>
+                <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs text-primary-foreground shadow-sm"><Expand className="h-3 w-3" />View full resolution</span>
               </button>
               <div className={index === 4 ? "grid grid-cols-1 gap-6 border-b border-border pb-7 min-[400px]:grid-cols-3 sm:grid-cols-1 sm:gap-10 sm:border-b-0 sm:border-l sm:py-6 sm:pl-10" : "mt-7 grid grid-cols-1 gap-6 min-[400px]:grid-cols-3 sm:gap-8 border-b border-border pb-7"}>
                 {[[campaign.cost, campaign.costLabel], [campaign.spend, "ad spend"], [campaign.revenue, "reported revenue"]].map(([value, label]) => <div key={label} className="min-w-0"><p className="text-xl font-bold tracking-tight sm:text-3xl">{value}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{label}</p></div>)}
@@ -105,7 +105,7 @@ function ResultsPage() {
           <DialogTitle>{selected?.name}</DialogTitle><DialogDescription className="text-muted-foreground">Full-resolution original. Scroll sideways or down to inspect the dashboard without stretching it.</DialogDescription>
           {selected && <>
             <div className="min-w-0 overflow-auto"><DashboardImage campaign={selected} enlarged /></div>
-            <a href={`${RESULTS_ASSET_ORIGIN}${selected.image}`} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-brand underline underline-offset-4">Open original image ↗</a>
+            <a href={`${RESULTS_ASSET_ORIGIN}${selected.image}`} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-brand-ink underline underline-offset-4">Open original image ↗</a>
           </>}
         </DialogContent>
       </Dialog>
