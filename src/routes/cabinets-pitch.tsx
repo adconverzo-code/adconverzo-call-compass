@@ -60,7 +60,7 @@ function CabinetsPitch() {
                 Due when we start setting up your ads and calendar.
               </dd>
             </div>
-            <div className="relative bg-muted px-6 py-9 sm:px-10 sm:py-12">
+            <div className="paper-panel relative bg-muted px-6 py-9 sm:px-10 sm:py-12">
               <span
                 aria-hidden="true"
                 className="absolute left-1/2 top-0 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground sm:left-0 sm:top-1/2"
