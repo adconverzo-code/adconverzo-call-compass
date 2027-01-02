@@ -142,7 +142,7 @@ function Choices({
   );
 }
 
-function Questions({ next }: { next: () => void }) {
+export function Questions({ next }: { next: () => void }) {
   const [owner, setOwner] = useState("Yes"),
     [scope, setScope] = useState("Refacing"),
     [budget, setBudget] = useState("$5k–$10k"),
@@ -186,7 +186,7 @@ function Questions({ next }: { next: () => void }) {
   );
 }
 
-function Appointment({
+export function Appointment({
   slot,
   setSlot,
   next,
@@ -221,7 +221,7 @@ function Appointment({
   );
 }
 type Slot = { day: string; time: string };
-function Reminders({ slot }: { slot: Slot }) {
+export function Reminders({ slot }: { slot: Slot }) {
   return (
     <div>
       <h3 className="text-2xl font-extrabold">Your homeowner’s reminders</h3>

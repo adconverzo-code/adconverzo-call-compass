@@ -186,7 +186,7 @@ export function Workday() {
           type="button"
           key={title}
           onClick={() => setOpen(index)}
-          className="flex cursor-pointer flex-col rounded-2xl border p-6 text-left transition hover:border-brand hover:shadow-lg hover:shadow-foreground/5"
+          className="paper-panel flex cursor-pointer flex-col rounded-2xl border p-6 text-left transition hover:border-brand hover:shadow-lg hover:shadow-foreground/5"
         >
           <Icon className="mb-5 text-brand-ink" size={26} />
           <span className="mb-4 text-xl font-bold">{title}</span>
