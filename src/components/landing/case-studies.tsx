@@ -45,12 +45,12 @@ export function CaseStudies() {
           <button key={s.slug} type="button" onClick={() => setOpen(s)} className="group overflow-hidden rounded-2xl border border-border bg-surface text-left transition hover:-translate-y-1 hover:border-brand/60">
             <div className="relative overflow-hidden">
               <img src={clientPortraits[s.slug]} alt={s.name} loading="lazy" width={400} height={400} className="aspect-square w-full object-cover transition group-hover:scale-105" />
-              <span className="absolute bottom-2 left-2 rounded-full bg-background/85 px-2.5 py-1 text-xs font-bold text-brand">{s.headline}</span>
+              <span className="absolute bottom-2 left-2 rounded-full bg-background px-2.5 py-1 text-xs font-bold text-brand-ink">{s.headline}</span>
             </div>
             <div className="p-4 sm:p-5">
               <p className="text-sm font-semibold">{s.name}</p>
               <p className="truncate text-xs text-muted-foreground">{s.company}</p>
-              <p className="mt-4 font-hand text-base text-brand">read the story →</p>
+              <p className="mt-4 font-hand text-base text-brand-ink">read the story →</p>
             </div>
           </button>
         ))}
@@ -67,7 +67,7 @@ export function CaseStudies() {
                   <DialogTitle className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{open.company}</DialogTitle>
                   <DialogDescription className="mt-1 text-muted-foreground">{open.name} · {open.place} · {open.period}</DialogDescription>
                   <p className="mt-4 text-4xl font-extrabold"><span className="relative inline-block">{open.headline}<Underline className="absolute -bottom-2 left-0 h-3 w-full text-brand" /></span></p>
-                  <p className="mt-2 font-hand text-lg text-brand">{open.headlineLabel}</p>
+                  <p className="mt-2 font-hand text-lg text-brand-ink">{open.headlineLabel}</p>
                 </div>
               </div>
 
@@ -76,7 +76,7 @@ export function CaseStudies() {
                   <div className="absolute bottom-6 left-[19px] top-6 w-px border-l-2 border-dashed border-brand/40" />
                   {([["The problem", open.constraint], ["What we did", open.decision], ["What happened", open.result]] as const).map(([t, b], i) => (
                     <div key={t} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-4">
-                      <div className="z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand bg-background font-hand text-lg text-brand">{i + 1}</div>
+                      <div className="z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand bg-background font-hand text-lg text-brand-ink">{i + 1}</div>
                       <div className="min-w-0"><p className="font-bold">{t}</p><p className="mt-1 text-muted-foreground">{b}</p></div>
                     </div>
                   ))}
@@ -85,7 +85,7 @@ export function CaseStudies() {
                 <div className="mt-8 grid grid-cols-3 gap-3">
                   {open.numbers.map(([v, l]) => (
                     <div key={l} className="rounded-xl border border-border bg-surface p-3 text-center">
-                      <p className="text-xl font-extrabold text-brand sm:text-2xl">{v}</p>
+                      <p className="text-xl font-extrabold text-brand-ink sm:text-2xl">{v}</p>
                       <p className="mt-1 text-xs text-muted-foreground">{l}</p>
                     </div>
                   ))}
