@@ -31,29 +31,22 @@ export const Route = createFileRoute("/")({
 
 const faqs = [
   [
-    "What counts as a qualified call?",
-    "We check that the caller owns the home, lives in your service area and meets the project, budget and timing criteria you set.",
+    "How does the 15-day offer work?",
+    "You cover the setup fee and ad spend. We manage your ads for free for 15 days. Once you see results, you pay our management fee.",
   ],
   [
-    "How does performance pricing work?",
-    "Your performance fee depends on the booking target we agree on. We quote setup costs separately. You pay the ad platform directly.",
+    "What kind of leads will I get?",
+    "Local homeowners actively looking for your services. We screen for project type, budget and timeline, and can even ask whether their household earns over $90k a year.",
   ],
   [
-    "Who do you work with?",
-    "This service is for contractors and home improvement teams that want to speak directly with homeowners.",
+    "Can I choose which jobs I want?",
+    "Of course. Tell us your preferred locations, project types and minimum job size. We’ll build around that.",
   ],
   [
-    "What will your team handle?",
-    "We run the ads, build the page, screen inquiries and send appointment reminders. We use your sales feedback to improve the campaigns.",
+    "Can you handle appointment booking too?",
+    "Absolutely. Booking is optional. We can set up a dedicated virtual assistant to call your leads, follow up and fill your calendar.",
   ],
-  [
-    "How soon can I expect calls?",
-    "Most clients see their first qualified calls within two weeks of launch. Timing depends on your offer, location and ad budget.",
-  ],
-  [
-    "What’s in my free breakdown?",
-    "We’ll review what happens between your ad and your calendar, identify where prospects drop off and recommend the first changes to test. You’ll also get a booking estimate based on your budget.",
-  ],
+  ["How soon can we get started?", "Literally today. Success loves speed :)"],
 ];
 
 function Wordmark() {
@@ -118,7 +111,7 @@ function Index() {
         id="faq"
         className="home-section grid items-start gap-7 md:grid-cols-[0.75fr_1.25fr] md:gap-14"
       >
-        <h2 className="home-title md:text-left">Before we work together</h2>
+        <h2 className="home-title md:text-left">Glad you asked.</h2>
         <div className="divide-y border-y">
           {faqs.map(([q, a]) => (
             <details key={q} className="group">
