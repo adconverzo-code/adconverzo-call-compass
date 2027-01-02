@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CabinetsPitchRouteImport } from './routes/cabinets-pitch'
 import { Route as ResultsRouteImport } from './routes/results'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CabinetsPitchRoute = CabinetsPitchRouteImport.update({
+  id: '/cabinets-pitch',
+  path: '/cabinets-pitch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResultsRoute = ResultsRouteImport.update({
@@ -25,27 +31,31 @@ const ResultsRoute = ResultsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cabinets-pitch': typeof CabinetsPitchRoute
   '/results': typeof ResultsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cabinets-pitch': typeof CabinetsPitchRoute
   '/results': typeof ResultsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cabinets-pitch': typeof CabinetsPitchRoute
   '/results': typeof ResultsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/results'
+  fullPaths: '/' | '/cabinets-pitch' | '/results'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/results'
-  id: '__root__' | '/' | '/results'
+  to: '/' | '/cabinets-pitch' | '/results'
+  id: '__root__' | '/' | '/cabinets-pitch' | '/results'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CabinetsPitchRoute: typeof CabinetsPitchRoute
   ResultsRoute: typeof ResultsRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cabinets-pitch': {
+      id: '/cabinets-pitch'
+      path: '/cabinets-pitch'
+      fullPath: '/cabinets-pitch'
+      preLoaderRoute: typeof CabinetsPitchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/results': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CabinetsPitchRoute: CabinetsPitchRoute,
   ResultsRoute: ResultsRoute,
 }
 export const routeTree = rootRouteImport
