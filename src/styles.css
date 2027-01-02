@@ -226,49 +226,30 @@
   pointer-events: none;
   z-index: -1;
 }
-.mechanism-map {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4rem;
-  position: relative;
+@layer components {
+  .home-section { @apply border-t py-14 sm:py-20; }
+  .home-title { @apply text-center text-balance text-3xl font-extrabold tracking-[-0.04em] leading-[1.15] sm:text-4xl lg:text-[2.8rem]; }
+  .home-intro { @apply mx-auto mt-3 max-w-xl text-center text-balance text-base leading-relaxed text-muted-foreground sm:text-lg; }
+  .home-arrow { @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-full border hover:bg-muted disabled:cursor-default disabled:opacity-35; }
 }
-.map-node { position: relative; min-width: 0; }
-.map-connector {
-  position: absolute;
-  bottom: -3.5rem;
-  left: calc(50% - 2.5rem);
-  width: 5rem;
-  height: 3rem;
-  transform: rotate(90deg);
-}
-.map-loop { display: none; }
-.month-calendar { color-scheme: light; }
-.month-day { min-height: 3.25rem; }
+
 .booking-embed { width: 100%; min-height: 560px; }
 .booking-embed iframe { border: 0; width: 100%; }
 .booking-box {
-  background: var(--background);
+  background-color: var(--background);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 1.25rem;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  box-shadow: 0 14px 46px -26px oklch(0.33 0.07 255 / 25%);
 }
 /* Keep the direct booking link available until Cal mounts its widget. */
 .booking-embed-wrap:not(:has(.booking-embed > *)) { display: none; }
 .booking-embed-wrap:has(.booking-embed > *) + .booking-cta { display: none; }
 @media (max-width: 639px) {
-  .month-day { min-height: 2.75rem; }
-  .booking-box { padding: 0; border: 0; }
+  .booking-box { padding: 0; border: 0; box-shadow: none; }
   .booking-embed-wrap { display: none; }
   .booking-box .booking-embed-wrap + .booking-cta { display: block; }
 }
-@media (min-width: 768px) {
-  .mechanism-map { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; padding-bottom: 7rem; }
-  .map-node:nth-child(2) { margin-top: 3rem; }
-  .map-connector { top: 4rem; bottom: auto; left: calc(100% - 0.6rem); width: 4.5rem; height: 3rem; transform: none; }
-  .map-node:nth-child(2) .map-connector { top: 1rem; transform: rotate(-20deg); }
-  .map-loop { display: block; position: absolute; bottom: 0; left: 6%; width: 88%; height: 6rem; }
-}
-
 @layer components {
   .cab-section { @apply border-t py-12 sm:py-16; }
   .cab-label { @apply font-mono text-xs font-medium uppercase tracking-widest text-brand-ink; }
@@ -305,4 +286,22 @@
   border: 3px solid var(--background);
   background: var(--brand-ink);
   box-shadow: 0 2px 10px oklch(0.33 0.07 255 / 25%);
+}
+
+/* Fine blue dots sit behind the content so the screenshots stay untouched. */
+.paper-panel, .cab-math, .booking-box {
+  background-image: radial-gradient(circle, oklch(0.48 0.095 234 / 10%) 0.7px, transparent 0.95px);
+  background-size: 7px 7px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-reveal { animation: calendar-in 180ms ease-out; }
+  .home-arrow { transition: background-color 150ms ease, opacity 150ms ease; }
+}
+@keyframes calendar-in {
+  from { opacity: 0.55; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
