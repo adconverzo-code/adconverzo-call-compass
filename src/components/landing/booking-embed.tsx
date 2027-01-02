@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getCalApi } from "@calcom/embed-react";
-import { SketchFrame } from "@/components/landing/doodles";
+import { ArrowUpRight } from "lucide-react";
 
 // Below this width Cal's own mobile booker reserves a tall empty slots panel,
 // so phones get the CTA card below instead of an inline calendar.
@@ -81,12 +81,12 @@ export function BookingSection({ url }: BookingSectionProps) {
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="booking-cta sketch-panel mx-auto block max-w-md"
+        className="booking-cta paper-panel mx-auto block max-w-md rounded-2xl border bg-muted/60 p-5 hover:border-brand"
       >
-        <SketchFrame className="sketch-outline text-brand" />
-        <p className="-rotate-2 font-hand text-2xl text-brand-ink">tap to pick a time</p>
-        <p className="mt-3 text-2xl font-bold">Open the booking calendar</p>
-        <p className="mt-2 text-sm text-muted-foreground">45 min · free business breakdown</p>
+        <span className="flex items-center justify-between gap-3 font-bold sm:text-lg">
+          Choose a time <ArrowUpRight size={20} aria-hidden />
+        </span>
+        <span className="mt-1 block text-sm text-muted-foreground">45 minutes · Cal.com</span>
       </a>
     </>
   );
