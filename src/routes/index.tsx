@@ -3,7 +3,7 @@ import { CaseStudies } from "@/components/landing/case-studies";
 import { BookingSection } from "@/components/landing/booking-embed";
 import { CurvyArrow, Megaphone, Underline, SketchFrame, MapArrow, LoopArrow } from "@/components/landing/doodles";
 
-const CALENDLY = "https://cal.com/yazdaan-khan-vg8ydj/lets-talk";
+import { CALENDLY } from "@/lib/booking";
 import { ArrowRight, Check, X, CalendarCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mechanismSteps } from "@/lib/mechanism";
@@ -71,8 +71,8 @@ function Index() {
           A system that books qualified calls on autopilot.
         </p>
         <div className="relative mx-auto mt-8 flex max-w-none flex-col items-center sm:mt-14 lg:mt-10 lg:max-w-3xl">
-          <Megaphone className="absolute left-16 top-1/2 hidden h-24 w-24 -translate-y-1/2 -rotate-12 text-foreground lg:block" />
-          <Button asChild className="btn-lg w-full sm:w-auto">
+          <Megaphone className="absolute left-16 top-1/2 hidden h-24 w-24 -translate-y-1/2 -rotate-12 text-brand lg:block" />
+          <Button asChild className="btn-lg w-full shadow-lg shadow-foreground/15 hover:bg-brand-ink sm:w-auto">
           <a
             href={CALENDLY}
             target="_blank"
@@ -82,14 +82,14 @@ function Index() {
           </a>
           </Button>
           <div className="pointer-events-none mt-6 flex items-start gap-2 lg:absolute lg:right-0 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:gap-1 [&>svg]:lg:w-14 [&>p]:lg:text-2xl">
-            <CurvyArrow className="h-12 w-24 text-foreground" />
-            <p className="-rotate-6 text-left font-hand text-2xl sm:text-3xl leading-tight text-foreground">only pay if you<br />get results</p>
+            <CurvyArrow className="h-12 w-24 text-brand" />
+            <p className="-rotate-6 text-left font-hand text-2xl sm:text-3xl leading-tight text-brand-ink">only pay if you<br />get results</p>
           </div>
         </div>
 
         {/* Illustrative monthly calendar */}
         <div className="relative left-1/2 mt-12 w-[calc(100vw_-_2rem)] max-w-[56rem] -translate-x-1/2 text-left sm:mt-20 lg:mt-14">
-          <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl">
+          <div id="hero-calendar" className="month-calendar overflow-hidden rounded-lg border border-calendar-line bg-calendar text-calendar-ink shadow-xl shadow-foreground/10">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6">
               <div className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-calendar-blue-ink text-lg font-bold text-calendar">31</div><div><p className="text-xs text-calendar-muted">Your calendar, next month</p><p className="text-lg font-semibold">{calendarMonth}</p></div></div>
               <span className="rounded-full bg-calendar-green px-3 py-2 text-xs font-semibold text-calendar-green-ink">● {monthlyCallCount} calls booked</span>
@@ -102,7 +102,7 @@ function Index() {
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-calendar-line px-4 py-3 text-[10px] text-calendar-muted"><span>Qualified calls · monthly view</span><span>Illustrative month</span></div>
           </div>
-          <p className="absolute -bottom-10 right-6 rotate-3 font-hand text-xl text-brand">↑ this could be you</p>
+          <p className="absolute -bottom-10 right-6 rotate-3 font-hand text-xl text-brand-ink">↑ this could be you</p>
         </div>
       </section>
 
@@ -118,12 +118,12 @@ function Index() {
             </div>
           ))}
         </div>
-        <Link to="/results" className="mt-12 inline-flex items-center gap-3 border-b border-brand pb-2 font-hand text-2xl text-brand">Explore all 12 case studies <ArrowRight className="h-5 w-5" /></Link>
-        <p className="mt-24 sm:mt-28 font-hand text-3xl text-brand">Real bookings, straight from Dashboard ↓</p>
+        <Link to="/results" className="mt-12 inline-flex items-center gap-3 border-b border-brand pb-2 font-hand text-2xl text-brand-ink">Explore all 12 case studies <ArrowRight className="h-5 w-5" /></Link>
+        <p className="mt-24 sm:mt-28 font-hand text-3xl text-brand-ink">Real bookings, straight from Dashboard ↓</p>
         <div className="mt-14 columns-1 gap-10 sm:columns-2 lg:columns-3">
           {results.map((r, i) => (
             <figure key={r.stat} className={`mb-12 break-inside-avoid ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}>
-              <img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} width={proofSizes[i]?.[0]} height={proofSizes[i]?.[1]} loading="eager" fetchPriority="low" className="block h-auto w-full rounded-xl shadow-2xl" />
+              <img src={r.src} alt={`Meta Ads Manager showing ${r.stat} ${r.title}`} width={proofSizes[i]?.[0]} height={proofSizes[i]?.[1]} loading="eager" fetchPriority="low" className="block h-auto w-full rounded-xl shadow-lg shadow-foreground/10 ring-1 ring-border" />
               <figcaption className="mt-8 px-2">
                 <p className="text-3xl font-extrabold"><span className="relative inline-block text-5xl">{r.stat}<Underline className="absolute -bottom-2 left-0 h-4 w-full text-brand" /></span> {r.title}</p>
                 <p className="mt-3 text-base text-muted-foreground">{r.sub}</p>
@@ -138,7 +138,7 @@ function Index() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex items-end justify-between gap-4">
             <div><Label n="03">client stories</Label><h2 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-normal">People behind the results</h2></div>
-            <p className="hidden rotate-2 font-hand text-2xl sm:text-3xl text-brand sm:block">★★★★★ real clients</p>
+            <p className="hidden rotate-2 font-hand text-2xl sm:text-3xl text-brand-ink sm:block">★★★★★ real clients</p>
           </div>
           <CaseStudies />
         </div>
@@ -162,13 +162,13 @@ function Index() {
           </article>
           <article className="sketch-panel p-8 sm:p-10">
             <SketchFrame className="sketch-outline text-brand" />
-            <div className="flex items-center gap-3"><Check className="h-8 w-8 shrink-0 text-brand" aria-hidden /><p className="rotate-1 font-hand text-3xl text-brand">what we make right</p></div>
+            <div className="flex items-center gap-3"><Check className="h-8 w-8 shrink-0 text-brand-ink" aria-hidden /><p className="rotate-1 font-hand text-3xl text-brand-ink">what we make right</p></div>
             <h3 className="mt-8 text-3xl font-bold">The right buyer.<br />A real conversation.</h3>
             <div className="mt-10 space-y-6">
               {["An offer your ideal buyer wants", "A page that qualifies and books", "Follow-up that keeps them moving"].map((line) => <p key={line} className="flex gap-4"><Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />{line}</p>)}
             </div>
-            <div className="mt-12 border-t border-dashed border-brand/40 pt-6"><p className="font-hand text-xl text-brand">Clear offer \u2192 qualified buyer \u2192</p><p className="mt-3 flex items-center gap-4 text-3xl font-bold"><CalendarCheck className="h-8 w-8 shrink-0 text-brand" aria-hidden />New call booked.</p></div>
-            <p className="mt-6 rotate-1 font-hand text-2xl text-brand">not more clicks. better conversations.</p>
+            <div className="mt-12 border-t border-dashed border-brand/40 pt-6"><p className="font-hand text-xl text-brand-ink">Clear offer \u2192 qualified buyer \u2192</p><p className="mt-3 flex items-center gap-4 text-3xl font-bold"><CalendarCheck className="h-8 w-8 shrink-0 text-brand-ink" aria-hidden />New call booked.</p></div>
+            <p className="mt-6 rotate-1 font-hand text-2xl text-brand-ink">not more clicks. better conversations.</p>
           </article>
         </div>
       </section>
@@ -178,24 +178,24 @@ function Index() {
         <div className="mx-auto max-w-5xl px-6 lg:max-w-7xl lg:px-12 xl:px-16">
           <Label n="05">the mechanism</Label>
           <h2 className="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">The Mechanism (How It Works in 3 Steps)</h2>
-          <p className="mt-6 font-hand text-2xl text-brand">We do the work. You take the calls.</p>
+          <p className="mt-6 font-hand text-2xl text-brand-ink">We do the work. You take the calls.</p>
           <div className="mechanism-map mt-20 lg:[&>.map-node:nth-child(2)]:mt-0! lg:[&_.map-connector]:top-1/2! lg:[&_.map-connector]:-translate-y-1/2 lg:[&_.map-connector]:transform-none!">
             {mechanismSteps.map((step) => (
               <article key={step.n} className="map-node">
                 <div className="sketch-panel h-full sm:p-10">
                   <SketchFrame className="sketch-outline text-brand/70" />
-                  <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand">0{step.n}</span><step.icon className="h-9 w-9 text-brand" strokeWidth={1.5} aria-hidden /></div>
+                  <div className="flex items-center justify-between"><span className="font-hand text-4xl text-brand-ink">0{step.n}</span><step.icon className="h-9 w-9 text-brand-ink" strokeWidth={1.5} aria-hidden /></div>
                   <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-2">
-                    {step.tags.map((tag, i) => <span key={tag} className="inline-flex items-center gap-2 font-hand text-base text-brand">{i > 0 && <ArrowRight className="h-3 w-3" aria-hidden />}{tag}</span>)}
+                    {step.tags.map((tag, i) => <span key={tag} className="inline-flex items-center gap-2 font-hand text-base text-brand-ink">{i > 0 && <ArrowRight className="h-3 w-3" aria-hidden />}{tag}</span>)}
                   </div>
                   <p className="mt-6 -rotate-2 font-hand text-lg">{step.note}</p>
                 </div>
                 {step.n < 3 && <MapArrow className="map-connector text-brand" />}
               </article>
             ))}
-            <div className="map-loop text-brand/70"><LoopArrow className="h-full w-full" /><p className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap bg-background px-4 font-hand text-xl text-brand">learn → improve → repeat</p></div>
+            <div className="map-loop text-brand/70"><LoopArrow className="h-full w-full" /><p className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap bg-background px-4 font-hand text-xl text-brand-ink">learn → improve → repeat</p></div>
           </div>
         </div>
       </section>
@@ -208,7 +208,7 @@ function Index() {
           {faqs.map(([q, a]) => (
             <details key={q} className="group py-8">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
-                {q}<span className="shrink-0 text-brand transition group-open:rotate-45">+</span>
+                {q}<span className="shrink-0 text-brand-ink transition group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 text-muted-foreground">{a}</p>
             </details>
@@ -218,7 +218,7 @@ function Index() {
 
       {/* Live booking calendar */}
       <section id="booking" className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
-        <div className="mb-16 text-center"><p className="font-hand text-2xl text-brand">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
+        <div className="mb-16 text-center"><p className="font-hand text-2xl text-brand-ink">let’s find your next 50 calls</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your free business breakdown.</h2></div>
         <div className="booking-box mx-auto max-w-5xl">
           <BookingSection url={CALENDLY} />
         </div>
@@ -229,8 +229,8 @@ function Index() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
           <p className="font-hand text-xl text-foreground">adconverzo</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <a href="mailto:info@adconverzo.com" className="hover:text-brand">info@adconverzo.com</a>
-            <a href="https://wa.me/918591882553" target="_blank" rel="noreferrer" className="hover:text-brand">WhatsApp</a>
+            <a href="mailto:info@adconverzo.com" className="hover:text-brand-ink">info@adconverzo.com</a>
+            <a href="https://wa.me/918591882553" target="_blank" rel="noreferrer" className="hover:text-brand-ink">WhatsApp</a>
           </div>
           <p>© {2026} AdConverzo</p>
         </div>

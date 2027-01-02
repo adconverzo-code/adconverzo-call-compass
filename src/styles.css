@@ -33,6 +33,7 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Kalam", cursive;
   --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
   --color-surface: var(--surface);
   --color-calendar: var(--calendar);
   --color-calendar-ink: var(--calendar-ink);
@@ -86,48 +87,51 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.33 0.07 255);
-  --foreground: oklch(0.99 0 0);
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.33 0.07 255);
   --surface: var(--background);
-  --calendar: oklch(1 0 0);
-  --calendar-ink: oklch(0.28 0.015 255);
-  --calendar-muted: oklch(0.5 0.02 255);
-  --calendar-line: oklch(0.91 0.008 255);
-  --calendar-blue: oklch(0.92 0.04 255);
-  --calendar-blue-ink: oklch(0.43 0.15 255);
-  --calendar-green: oklch(0.94 0.04 155);
-  --calendar-green-ink: oklch(0.39 0.09 155);
-  --card: var(--background);
-  --card-foreground: oklch(0.99 0 0);
-  --popover: oklch(0.29 0.065 255);
-  --popover-foreground: oklch(0.99 0 0);
   --brand: oklch(0.68 0.1 230);
-  --primary: oklch(0.68 0.1 230);
-  --primary-foreground: oklch(0.22 0.05 255);
-  --secondary: oklch(0.4 0.07 255);
-  --secondary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.38 0.06 255);
-  --muted-foreground: oklch(0.82 0.03 250);
-  --accent: oklch(0.4 0.07 255);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.68 0.1 230);
-  --chart-1: oklch(0.68 0.1 230);
+  /* A deeper shade of the sketch blue keeps small lettering legible on white. */
+  --brand-ink: oklch(0.48 0.095 234);
+  --calendar: var(--background);
+  --calendar-ink: var(--foreground);
+  --calendar-muted: var(--muted-foreground);
+  --calendar-line: var(--border);
+  --calendar-blue: oklch(0.94 0.03 230);
+  --calendar-blue-ink: oklch(0.4 0.09 240);
+  --calendar-green: oklch(0.95 0.035 168);
+  --calendar-green-ink: oklch(0.39 0.075 168);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.94 0.03 230);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.97 0.01 245);
+  --muted-foreground: oklch(0.46 0.045 250);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.53 0.19 25);
+  --destructive-foreground: var(--background);
+  --border: oklch(0.89 0.022 240);
+  --input: oklch(0.7 0.04 240);
+  --ring: var(--brand-ink);
+  --chart-1: var(--brand);
   --chart-2: oklch(0.8 0.08 220);
   --chart-3: oklch(0.55 0.09 240);
   --chart-4: oklch(0.9 0.04 230);
   --chart-5: oklch(0.45 0.08 250);
-  --sidebar: oklch(0.29 0.065 255);
-  --sidebar-foreground: oklch(0.99 0 0);
-  --sidebar-primary: oklch(0.68 0.1 230);
-  --sidebar-primary-foreground: oklch(0.22 0.05 255);
-  --sidebar-accent: oklch(0.4 0.07 255);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(1 0 0 / 14%);
-  --sidebar-ring: oklch(0.68 0.1 230);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 .dark {
@@ -179,6 +183,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  ::selection { background: var(--secondary); color: var(--foreground); }
+  :focus-visible { outline-color: var(--ring); }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 }
 
@@ -240,18 +246,20 @@
 .month-day { min-height: 3.25rem; }
 .booking-embed { width: 100%; min-height: 560px; }
 .booking-embed iframe { border: 0; width: 100%; }
-/* Cal.com's own black, held in one contained panel on the navy page. */
 .booking-box {
-  background: #0f0f0f;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--background);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 1.25rem;
 }
-.booking-cta { display: none; }
+/* Keep the direct booking link available until Cal mounts its widget. */
+.booking-embed-wrap:not(:has(.booking-embed > *)) { display: none; }
+.booking-embed-wrap:has(.booking-embed > *) + .booking-cta { display: none; }
 @media (max-width: 639px) {
   .month-day { min-height: 2.75rem; }
+  .booking-box { padding: 0; border: 0; }
   .booking-embed-wrap { display: none; }
-  .booking-cta { display: block; }
+  .booking-box .booking-embed-wrap + .booking-cta { display: block; }
 }
 @media (min-width: 768px) {
   .mechanism-map { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; padding-bottom: 7rem; }
@@ -259,4 +267,42 @@
   .map-connector { top: 4rem; bottom: auto; left: calc(100% - 0.6rem); width: 4.5rem; height: 3rem; transform: none; }
   .map-node:nth-child(2) .map-connector { top: 1rem; transform: rotate(-20deg); }
   .map-loop { display: block; position: absolute; bottom: 0; left: 6%; width: 88%; height: 6rem; }
+}
+
+@layer components {
+  .cab-section { @apply border-t py-12 sm:py-16; }
+  .cab-label { @apply font-mono text-xs font-medium uppercase tracking-widest text-brand-ink; }
+  .cab-choice { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1 rounded-lg border bg-background px-3 py-2 text-sm font-medium hover:border-brand aria-pressed:border-brand-ink aria-pressed:bg-secondary; }
+  .cab-next { @apply mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-brand pb-1 font-semibold text-brand-ink hover:text-foreground; }
+}
+
+.cab-math {
+  @apply rounded-3xl border-2 border-brand bg-background px-5 py-8 shadow-xl shadow-brand/10 sm:p-12;
+}
+.cab-range {
+  appearance: none;
+  width: 100%;
+  display: block;
+  height: 0.72rem;
+  margin: 1.65rem 0 1.25rem;
+  cursor: pointer;
+  border-radius: 1rem;
+  background: linear-gradient(var(--brand), var(--brand)) no-repeat var(--border);
+}
+.cab-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: 3px solid var(--background);
+  background: var(--brand-ink);
+  box-shadow: 0 2px 10px oklch(0.33 0.07 255 / 25%);
+}
+.cab-range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--background);
+  background: var(--brand-ink);
+  box-shadow: 0 2px 10px oklch(0.33 0.07 255 / 25%);
 }
